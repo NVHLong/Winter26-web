@@ -192,9 +192,8 @@ export default function AgenticStage(props: Props) {
                 </motion.div>
             </div>
 
-            {/* Layer 2: Cinematic Chiaroscuro Light Shafts, Floating Golden Dust & Cat Eye-Glint [FX-AGENTIC-LIGHTING][FX-AGENTIC-DUST-BEAM][FX-AGENTIC-CAT-EYES] */}
+            {/* Layer 2 (BEHIND CAT): Chiaroscuro Cathedral Light Shafts + Back-Plane Golden Dust [FX-AGENTIC-LIGHTING][FX-AGENTIC-DUST-BEAM] */}
             <div
-                ref={catParallaxRef}
                 data-fx-tag="[FX-AGENTIC-LIGHTING]"
                 style={{
                     position: "absolute",
@@ -202,10 +201,9 @@ export default function AgenticStage(props: Props) {
                     zIndex: 2,
                     pointerEvents: "none",
                     overflow: "hidden",
-                    transition: "transform 220ms ease-out",
                 }}
             >
-                {/* Primary warm chiaroscuro cathedral sunlight shaft breathing over the tabby cat & stone columns */}
+                {/* Primary warm chiaroscuro cathedral sunlight shaft breathing behind the tabby cat */}
                 <motion.div
                     animate={animateOn ? { opacity: [0.18, 0.38, 0.22, 0.34, 0.18], x: [0, 14, -4, 10, 0] } : { opacity: 0.22 }}
                     transition={{ duration: 8.2, repeat: Infinity, ease: "easeInOut" }}
@@ -237,9 +235,9 @@ export default function AgenticStage(props: Props) {
                     }}
                 />
 
-                {/* Drifting golden dust motes suspended in the chiaroscuro light shaft [FX-AGENTIC-DUST-BEAM] */}
+                {/* Back-plane golden dust motes drifting BEHIND the cat */}
                 <div data-fx-tag="[FX-AGENTIC-DUST-BEAM]" style={{ position: "absolute", inset: 0 }}>
-                    {AGENTIC_DUST_MOTES.map((m, idx) => (
+                    {AGENTIC_DUST_MOTES.slice(0, 11).map((m, idx) => (
                         <motion.span
                             key={idx}
                             animate={
@@ -247,10 +245,10 @@ export default function AgenticStage(props: Props) {
                                     ? {
                                           x: [0, m.dx, m.dx * 0.4, 0],
                                           y: [0, m.dy, m.dy * 1.35, 0],
-                                          opacity: [0.08, 0.85, 0.32, 0.08],
-                                          scale: [0.75, 1.28, 0.9, 0.75],
+                                          opacity: [0.08, 0.78, 0.28, 0.08],
+                                          scale: [0.75, 1.22, 0.9, 0.75],
                                       }
-                                    : { opacity: 0.22 }
+                                    : { opacity: 0.2 }
                             }
                             transition={{
                                 duration: m.d,
@@ -266,42 +264,90 @@ export default function AgenticStage(props: Props) {
                                 height: m.s,
                                 borderRadius: "50%",
                                 backgroundColor: "#FFE8B8",
-                                boxShadow: "0 0 8px 1px rgba(255, 212, 132, 0.78)",
+                                boxShadow: "0 0 8px 1px rgba(255, 212, 132, 0.72)",
                             }}
                         />
                     ))}
                 </div>
+            </div>
 
-                {/* Subtle warm candlelight glint catching the tabby cat's amber eyes on desktop [FX-AGENTIC-CAT-EYES] */}
-                {!isCompact && (
-                    <div data-fx-tag="[FX-AGENTIC-CAT-EYES]" style={{ position: "absolute", inset: 0 }}>
-                        {[
-                            { right: "23.1%", top: "53.4%" },
-                            { right: "19.8%", top: "53.2%" },
-                        ].map((eye, i) => (
-                            <motion.span
-                                key={i}
-                                animate={
-                                    animateOn
-                                        ? { opacity: [0.06, 0.62, 0.14, 0.72, 0.08], scale: [0.85, 1.25, 0.92, 1.3, 0.85] }
-                                        : { opacity: 0.15 }
-                                }
-                                transition={{ duration: 5.6, delay: i * 0.12, repeat: Infinity, ease: "easeInOut" }}
-                                style={{
-                                    position: "absolute",
-                                    right: eye.right,
-                                    top: eye.top,
-                                    width: 14,
-                                    height: 14,
-                                    borderRadius: "50%",
-                                    background:
-                                        "radial-gradient(circle, rgba(255,246,204,0.95) 0%, rgba(255,196,86,0.48) 45%, rgba(255,170,60,0) 75%)",
-                                    mixBlendMode: "screen",
-                                }}
-                            />
-                        ))}
-                    </div>
-                )}
+            {/* Layer 3 (SUBJECT): Separated Full-Body Renaissance Tabby Cat 2.5D [IMG-AGENTIC-CAT][FX-AGENTIC-CAT-MOTION] */}
+            <div
+                ref={catParallaxRef}
+                data-img-tag="[IMG-AGENTIC-CAT]"
+                data-fx-tag="[FX-AGENTIC-CAT-MOTION]"
+                style={{
+                    position: "absolute",
+                    right: isCompact ? "-2%" : "5.5%",
+                    bottom: isCompact ? "2%" : "-1%",
+                    height: isCompact ? "52%" : "69%",
+                    zIndex: 3,
+                    pointerEvents: "none",
+                    transition: "transform 220ms ease-out",
+                    display: "flex",
+                    alignItems: "flex-end",
+                    justifyContent: "flex-end",
+                }}
+            >
+                <motion.img
+                    src="./agentic-cat-fg.webp"
+                    alt="Isolated Renaissance ginger tabby cat sitting on the carved stone ledge"
+                    decoding="async"
+                    animate={
+                        animateOn
+                            ? {
+                                  scaleY: [1, 1.022, 1],
+                                  rotate: [0, 0.95, -0.55, 0],
+                              }
+                            : { scaleY: 1, rotate: 0 }
+                    }
+                    transition={{
+                        scaleY: { duration: 4.8, repeat: Infinity, ease: "easeInOut" },
+                        rotate: { duration: 7.2, repeat: Infinity, ease: "easeInOut" },
+                    }}
+                    style={{
+                        height: "100%",
+                        width: "auto",
+                        display: "block",
+                        transformOrigin: "44% 82%",
+                        filter: "drop-shadow(-12px 18px 24px rgba(0, 0, 0, 0.68))",
+                    }}
+                />
+            </div>
+
+            {/* Layer 4 (IN FRONT OF CAT): Foreground Golden Dust + Flickering Candlelight Aura [FX-AGENTIC-GLOW] */}
+            <div style={{ position: "absolute", inset: 0, zIndex: 3, pointerEvents: "none", overflow: "hidden" }}>
+                {AGENTIC_DUST_MOTES.slice(11).map((m, idx) => (
+                    <motion.span
+                        key={idx}
+                        animate={
+                            animateOn
+                                ? {
+                                      x: [0, m.dx * 1.25, m.dx * 0.5, 0],
+                                      y: [0, m.dy * 1.15, m.dy * 1.5, 0],
+                                      opacity: [0.1, 0.92, 0.36, 0.1],
+                                      scale: [0.85, 1.38, 0.95, 0.85],
+                                  }
+                                : { opacity: 0.22 }
+                        }
+                        transition={{
+                            duration: m.d * 0.92,
+                            delay: m.del,
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                        }}
+                        style={{
+                            position: "absolute",
+                            left: m.x,
+                            top: m.y,
+                            width: m.s + 0.6,
+                            height: m.s + 0.6,
+                            borderRadius: "50%",
+                            backgroundColor: "#FFF2CE",
+                            boxShadow: "0 0 10px 1.5px rgba(255, 214, 134, 0.85)",
+                        }}
+                    />
+                ))}
             </div>
 
             {/* Animated Multi-Layer Candlelight & Open Book Aura [FX-AGENTIC-CANDLE-FLICKER] */}
@@ -310,7 +356,7 @@ export default function AgenticStage(props: Props) {
                 animate={
                     animateOn
                         ? {
-                              opacity: [0.46, 0.82, 0.54, 0.9, 0.62, 0.46],
+                              opacity: [0.44, 0.8, 0.52, 0.88, 0.6, 0.44],
                               scale: [0.96, 1.07, 0.99, 1.1, 1.02, 0.96],
                           }
                         : { opacity: 0.55 }
@@ -318,16 +364,16 @@ export default function AgenticStage(props: Props) {
                 transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
                 style={{
                     position: "absolute",
-                    right: isCompact ? "10%" : "20%",
+                    right: isCompact ? "10%" : "22%",
                     bottom: isCompact ? "6%" : "14%",
                     width: 340,
                     height: 270,
                     borderRadius: "50%",
                     background:
-                        "radial-gradient(circle, rgba(255,210,122,0.56) 0%, rgba(255,156,74,0.24) 44%, rgba(255,42,133,0.12) 62%, rgba(8,8,10,0) 78%)",
+                        "radial-gradient(circle, rgba(255,210,122,0.54) 0%, rgba(255,156,74,0.22) 44%, rgba(255,42,133,0.10) 62%, rgba(8,8,10,0) 78%)",
                     mixBlendMode: "screen",
                     pointerEvents: "none",
-                    zIndex: 2,
+                    zIndex: 3,
                 }}
             />
 
@@ -569,7 +615,7 @@ export default function AgenticStage(props: Props) {
 }
 
 AgenticStage.defaultProps = {
-    arcadeImage: "https://framerusercontent.com/images/AlEvyvdilofEEiaIaO3rFeWMao.jpg",
+    arcadeImage: "./agentic-arcade-clean-bg.webp",
     chapterTitle: "Agentic",
     leadText: "Reach customers everywhere AI conversations happen — turning discovery directly into checkout.",
     featureTitle: "Shopify Agentic Storefronts",
