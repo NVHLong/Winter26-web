@@ -222,8 +222,8 @@ export default function MarketingStage(props: Props) {
                             style={{
                                 position: "absolute",
                                 right: "4.5%",
-                                top: "4.5%",
-                                height: "64%",
+                                top: "5.5%",
+                                height: "72%",
                                 zIndex: 3,
                                 pointerEvents: "none",
                                 transition: "transform 220ms ease-out",
@@ -233,13 +233,15 @@ export default function MarketingStage(props: Props) {
                                 src="./marketing-billboard-fg.webp"
                                 alt="Isolated 2.5D MVSE highway billboard with airborne skater"
                                 decoding="async"
-                                animate={animateOn ? { y: [0, -4, 0], rotate: [-0.35, 0.35, -0.35] } : { y: 0, rotate: 0 }}
+                                animate={animateOn ? { y: [0, -3, 0], rotate: [-0.3, 0.3, -0.3] } : { y: 0, rotate: 0 }}
                                 transition={{ duration: 7.2, repeat: Infinity, ease: "easeInOut" }}
                                 style={{
                                     height: "100%",
                                     width: "auto",
                                     display: "block",
-                                    transformOrigin: "52% 95%",
+                                    transformOrigin: "52% 96%",
+                                    WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 84%, transparent 100%)",
+                                    maskImage: "linear-gradient(to bottom, black 0%, black 84%, transparent 100%)",
                                     filter: "drop-shadow(0 18px 28px rgba(10,16,24,0.52))",
                                 }}
                             />
