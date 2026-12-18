@@ -11,6 +11,29 @@ const BOOK_PAGES = [
     { sku: "MVSE-03", name: "Renaissance Velvet Hoodie", price: "$145", stock: "Low stock · 4 left" },
 ]
 
+const AGENTIC_DUST_MOTES = [
+    { x: "52%", y: "22%", s: 2.2, dx: 14, dy: -26, d: 6.4, del: 0.0 },
+    { x: "58%", y: "38%", s: 3.0, dx: -10, dy: -32, d: 7.8, del: 0.6 },
+    { x: "63%", y: "18%", s: 1.8, dx: 12, dy: -22, d: 5.9, del: 1.1 },
+    { x: "67%", y: "48%", s: 2.6, dx: 16, dy: -30, d: 8.2, del: 0.3 },
+    { x: "71%", y: "28%", s: 3.4, dx: -12, dy: -28, d: 7.1, del: 1.8 },
+    { x: "75%", y: "62%", s: 2.0, dx: 10, dy: -34, d: 6.8, del: 0.9 },
+    { x: "79%", y: "16%", s: 2.4, dx: -8, dy: -24, d: 7.4, del: 2.2 },
+    { x: "83%", y: "42%", s: 3.2, dx: 14, dy: -32, d: 8.6, del: 0.4 },
+    { x: "88%", y: "26%", s: 2.0, dx: -14, dy: -26, d: 6.2, del: 1.5 },
+    { x: "91%", y: "54%", s: 2.8, dx: 10, dy: -28, d: 7.5, del: 2.6 },
+    { x: "56%", y: "68%", s: 2.2, dx: 12, dy: -30, d: 6.9, del: 1.3 },
+    { x: "65%", y: "74%", s: 3.0, dx: -10, dy: -34, d: 8.0, del: 0.7 },
+    { x: "73%", y: "44%", s: 1.8, dx: 8, dy: -20, d: 5.5, del: 2.0 },
+    { x: "81%", y: "70%", s: 2.6, dx: -12, dy: -28, d: 7.2, del: 1.0 },
+    { x: "86%", y: "34%", s: 2.2, dx: 12, dy: -26, d: 6.6, del: 2.4 },
+    { x: "61%", y: "56%", s: 3.4, dx: 14, dy: -36, d: 8.9, del: 1.7 },
+    { x: "70%", y: "14%", s: 2.0, dx: -8, dy: -22, d: 6.1, del: 0.5 },
+    { x: "77%", y: "52%", s: 2.4, dx: 10, dy: -26, d: 7.0, del: 2.9 },
+    { x: "84%", y: "19%", s: 1.8, dx: -10, dy: -24, d: 6.3, del: 1.2 },
+    { x: "93%", y: "39%", s: 2.6, dx: -12, dy: -30, d: 7.7, del: 0.2 },
+]
+
 const STREAM_REPLY = "Found mvse Renaissance Deck ($88) in stock at your SoHo flagship — ready for instant Shop Pay checkout."
 
 interface Props {
@@ -169,48 +192,142 @@ export default function AgenticStage(props: Props) {
                 </motion.div>
             </div>
 
-            {/* Layer 2: Separated 2.5D Tabby Cat Cutout with natural breathing & subtle head-tilt [IMG-AGENTIC-CAT][FX-AGENTIC-CAT-MOTION] */}
+            {/* Layer 2: Cinematic Chiaroscuro Light Shafts, Floating Golden Dust & Cat Eye-Glint [FX-AGENTIC-LIGHTING][FX-AGENTIC-DUST-BEAM][FX-AGENTIC-CAT-EYES] */}
             <div
                 ref={catParallaxRef}
                 data-fx-tag="[FX-AGENTIC-LIGHTING]"
                 style={{
                     position: "absolute",
-                    inset: 0,
+                    inset: "-2%",
                     zIndex: 2,
                     pointerEvents: "none",
                     overflow: "hidden",
+                    transition: "transform 220ms ease-out",
                 }}
             >
-                {/* Warm chiaroscuro sunlight shaft breathing over the tabby cat & stone columns */}
+                {/* Primary warm chiaroscuro cathedral sunlight shaft breathing over the tabby cat & stone columns */}
                 <motion.div
-                    animate={animateOn ? { opacity: [0.16, 0.34, 0.16], x: [0, 12, 0] } : { opacity: 0.2 }}
-                    transition={{ duration: 7.5, repeat: Infinity, ease: "easeInOut" }}
+                    animate={animateOn ? { opacity: [0.18, 0.38, 0.22, 0.34, 0.18], x: [0, 14, -4, 10, 0] } : { opacity: 0.22 }}
+                    transition={{ duration: 8.2, repeat: Infinity, ease: "easeInOut" }}
                     style={{
                         position: "absolute",
-                        right: "6%",
-                        top: "-10%",
-                        width: "44%",
-                        height: "120%",
-                        background: "linear-gradient(125deg, rgba(255,214,142,0) 15%, rgba(255,204,118,0.22) 50%, rgba(255,180,90,0) 82%)",
+                        right: "4%",
+                        top: "-12%",
+                        width: "48%",
+                        height: "126%",
+                        background:
+                            "linear-gradient(126deg, rgba(255,214,142,0) 14%, rgba(255,212,138,0.26) 46%, rgba(255,190,104,0.12) 64%, rgba(255,180,90,0) 84%)",
                         mixBlendMode: "screen",
                     }}
                 />
+
+                {/* Secondary narrow sunbeam slicing across the vaulted arch */}
+                <motion.div
+                    animate={animateOn ? { opacity: [0.1, 0.28, 0.1], x: [8, -10, 8] } : { opacity: 0.12 }}
+                    transition={{ duration: 10.5, repeat: Infinity, ease: "easeInOut" }}
+                    style={{
+                        position: "absolute",
+                        right: "20%",
+                        top: "-10%",
+                        width: "26%",
+                        height: "120%",
+                        background:
+                            "linear-gradient(122deg, rgba(255,228,174,0) 20%, rgba(255,224,162,0.22) 50%, rgba(255,196,120,0) 80%)",
+                        mixBlendMode: "screen",
+                    }}
+                />
+
+                {/* Drifting golden dust motes suspended in the chiaroscuro light shaft [FX-AGENTIC-DUST-BEAM] */}
+                <div data-fx-tag="[FX-AGENTIC-DUST-BEAM]" style={{ position: "absolute", inset: 0 }}>
+                    {AGENTIC_DUST_MOTES.map((m, idx) => (
+                        <motion.span
+                            key={idx}
+                            animate={
+                                animateOn
+                                    ? {
+                                          x: [0, m.dx, m.dx * 0.4, 0],
+                                          y: [0, m.dy, m.dy * 1.35, 0],
+                                          opacity: [0.08, 0.85, 0.32, 0.08],
+                                          scale: [0.75, 1.28, 0.9, 0.75],
+                                      }
+                                    : { opacity: 0.22 }
+                            }
+                            transition={{
+                                duration: m.d,
+                                delay: m.del,
+                                repeat: Infinity,
+                                ease: "easeInOut",
+                            }}
+                            style={{
+                                position: "absolute",
+                                left: m.x,
+                                top: m.y,
+                                width: m.s,
+                                height: m.s,
+                                borderRadius: "50%",
+                                backgroundColor: "#FFE8B8",
+                                boxShadow: "0 0 8px 1px rgba(255, 212, 132, 0.78)",
+                            }}
+                        />
+                    ))}
+                </div>
+
+                {/* Subtle warm candlelight glint catching the tabby cat's amber eyes on desktop [FX-AGENTIC-CAT-EYES] */}
+                {!isCompact && (
+                    <div data-fx-tag="[FX-AGENTIC-CAT-EYES]" style={{ position: "absolute", inset: 0 }}>
+                        {[
+                            { right: "23.1%", top: "53.4%" },
+                            { right: "19.8%", top: "53.2%" },
+                        ].map((eye, i) => (
+                            <motion.span
+                                key={i}
+                                animate={
+                                    animateOn
+                                        ? { opacity: [0.06, 0.62, 0.14, 0.72, 0.08], scale: [0.85, 1.25, 0.92, 1.3, 0.85] }
+                                        : { opacity: 0.15 }
+                                }
+                                transition={{ duration: 5.6, delay: i * 0.12, repeat: Infinity, ease: "easeInOut" }}
+                                style={{
+                                    position: "absolute",
+                                    right: eye.right,
+                                    top: eye.top,
+                                    width: 14,
+                                    height: 14,
+                                    borderRadius: "50%",
+                                    background:
+                                        "radial-gradient(circle, rgba(255,246,204,0.95) 0%, rgba(255,196,86,0.48) 45%, rgba(255,170,60,0) 75%)",
+                                    mixBlendMode: "screen",
+                                }}
+                            />
+                        ))}
+                    </div>
+                )}
             </div>
 
-            {/* Animated Candlelight & Open Book Aura */}
+            {/* Animated Multi-Layer Candlelight & Open Book Aura [FX-AGENTIC-CANDLE-FLICKER] */}
             <motion.div
                 data-fx-tag={effectTagBookGlow}
-                animate={animateOn ? { opacity: [0.42, 0.82, 0.48], scale: [0.96, 1.09, 0.98] } : { opacity: 0.55 }}
-                transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
+                animate={
+                    animateOn
+                        ? {
+                              opacity: [0.46, 0.82, 0.54, 0.9, 0.62, 0.46],
+                              scale: [0.96, 1.07, 0.99, 1.1, 1.02, 0.96],
+                          }
+                        : { opacity: 0.55 }
+                }
+                transition={{ duration: 4.2, repeat: Infinity, ease: "easeInOut" }}
                 style={{
                     position: "absolute",
-                    right: isCompact ? "12%" : "22%",
-                    bottom: isCompact ? "8%" : "18%",
-                    width: 280,
-                    height: 230,
+                    right: isCompact ? "10%" : "20%",
+                    bottom: isCompact ? "6%" : "14%",
+                    width: 340,
+                    height: 270,
                     borderRadius: "50%",
-                    background: "radial-gradient(circle, rgba(255,198,105,0.48) 0%, rgba(255,42,133,0.2) 48%, rgba(8,8,10,0) 76%)",
-                                        pointerEvents: "none",
+                    background:
+                        "radial-gradient(circle, rgba(255,210,122,0.56) 0%, rgba(255,156,74,0.24) 44%, rgba(255,42,133,0.12) 62%, rgba(8,8,10,0) 78%)",
+                    mixBlendMode: "screen",
+                    pointerEvents: "none",
+                    zIndex: 2,
                 }}
             />
 
