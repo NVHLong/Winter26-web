@@ -230,7 +230,7 @@ export default function MarketingStage(props: Props) {
                             }}
                         >
                             <motion.img
-                                src="./marketing-billboard-fg.webp"
+                                src="./marketing-billboard-fg.webp?v=2"
                                 alt="Isolated 2.5D MVSE highway billboard with airborne skater"
                                 decoding="async"
                                 animate={animateOn ? { y: [0, -3, 0], rotate: [-0.3, 0.3, -0.3] } : { y: 0, rotate: 0 }}
