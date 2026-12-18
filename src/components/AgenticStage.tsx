@@ -70,9 +70,21 @@ export default function AgenticStage(props: Props) {
                 wrap.style.visibility = "visible"
             }
         }
+        let scrollRaf = 0
+        const scheduleScroll = () => {
+            if (!scrollRaf) {
+                scrollRaf = requestAnimationFrame(() => {
+                    scrollRaf = 0
+                    onScroll()
+                })
+            }
+        }
         onScroll()
-        window.addEventListener("scroll", onScroll, { passive: true })
-        return () => window.removeEventListener("scroll", onScroll)
+        window.addEventListener("scroll", scheduleScroll, { passive: true })
+        return () => {
+            if (scrollRaf) cancelAnimationFrame(scrollRaf)
+            window.removeEventListener("scroll", scheduleScroll)
+        }
     }, [isCanvas])
     const bgParallaxRef = useRef<HTMLDivElement>(null)
     const catParallaxRef = useRef<HTMLDivElement>(null)
@@ -157,15 +169,15 @@ export default function AgenticStage(props: Props) {
         >
             {/* Revealed directly underneath the rising bottom torn-paper edge of Sidekick Parchment (JBw0c7vWJ) */}
 
-            <div ref={revealWrapRef} style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden", willChange: "transform" }}>
+            <div ref={revealWrapRef} style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden" }}>
             {/* Layer 1: Clean 2D Chiaroscuro Stone Arcade Background [IMG-AGENTIC-BG] */}
-            <div ref={bgParallaxRef} style={{ position: "absolute", inset: "-3%", transition: "transform 0.25s ease-out", willChange: "transform" }}>
+            <div ref={bgParallaxRef} style={{ position: "absolute", inset: "-3%", transition: "transform 0.25s ease-out" }}>
                 <motion.div
                     animate={{ scale: animateOn ? [1.015, 1.04, 1.015] : 1.015 }}
                     transition={{ scale: { duration: 12, repeat: Infinity, ease: "easeInOut" } }}
                     style={{ position: "absolute", inset: 0 }}
                 >
-                    <img
+                    <img decoding="async"
                         src={arcadeImage}
                         alt="Vaulted Renaissance stone arcade background"
                         data-img-tag={imageTagAgentic}
@@ -231,8 +243,7 @@ export default function AgenticStage(props: Props) {
                     height: 230,
                     borderRadius: "50%",
                     background: "radial-gradient(circle, rgba(255,198,105,0.48) 0%, rgba(255,42,133,0.2) 48%, rgba(8,8,10,0) 76%)",
-                    filter: "blur(22px)",
-                    pointerEvents: "none",
+                                        pointerEvents: "none",
                 }}
             />
 

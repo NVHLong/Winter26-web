@@ -103,9 +103,21 @@ export default function OperationsStage(props: Props) {
                 pinEl.style.visibility = "visible"
             }
         }
+        let scrollRaf = 0
+        const scheduleScroll = () => {
+            if (!scrollRaf) {
+                scrollRaf = requestAnimationFrame(() => {
+                    scrollRaf = 0
+                    onScroll()
+                })
+            }
+        }
         onScroll()
-        window.addEventListener("scroll", onScroll, { passive: true })
-        return () => window.removeEventListener("scroll", onScroll)
+        window.addEventListener("scroll", scheduleScroll, { passive: true })
+        return () => {
+            if (scrollRaf) cancelAnimationFrame(scrollRaf)
+            window.removeEventListener("scroll", scheduleScroll)
+        }
     }, [isCanvas])
 
     const animateOn = enableMotion && !isCanvas && inView
@@ -151,14 +163,13 @@ export default function OperationsStage(props: Props) {
                         minHeight: isCompact ? 660 : 740,
                         color: "#F7F7EE",
                         overflow: "hidden",
-                        willChange: "transform",
                     }}
                 >
                     <div
                         ref={bgRef}
-                        style={{ position: "absolute", inset: "-3%", transition: "transform 220ms ease-out", willChange: "transform" }}
+                        style={{ position: "absolute", inset: "-3%", transition: "transform 220ms ease-out" }}
                     >
-                        <img
+                        <img decoding="async"
                             src={cosmosImage}
                             alt="Deep obsidian starry cosmos with antique brass armillary sphere"
                             data-img-tag={imageTagOps}

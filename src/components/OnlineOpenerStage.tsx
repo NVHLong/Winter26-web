@@ -53,9 +53,21 @@ export default function OnlineOpenerStage(props: Props) {
                 pinEl.style.visibility = "visible"
             }
         }
+        let scrollRaf = 0
+        const scheduleScroll = () => {
+            if (!scrollRaf) {
+                scrollRaf = requestAnimationFrame(() => {
+                    scrollRaf = 0
+                    onScroll()
+                })
+            }
+        }
         onScroll()
-        window.addEventListener("scroll", onScroll, { passive: true })
-        return () => window.removeEventListener("scroll", onScroll)
+        window.addEventListener("scroll", scheduleScroll, { passive: true })
+        return () => {
+            if (scrollRaf) cancelAnimationFrame(scrollRaf)
+            window.removeEventListener("scroll", scheduleScroll)
+        }
     }, [isCanvas])
     const bgRef = useRef<HTMLDivElement>(null)
     const figRef = useRef<HTMLDivElement>(null)
@@ -110,12 +122,11 @@ export default function OnlineOpenerStage(props: Props) {
                     height: "100%",
                     minHeight: 740,
                     overflow: "hidden",
-                    willChange: "transform",
                 }}
             >
             <div
                 ref={bgRef}
-                style={{ position: "absolute", inset: "-3%", transition: "transform 220ms ease-out", willChange: "transform" }}
+                style={{ position: "absolute", inset: "-3%", transition: "transform 220ms ease-out" }}
             >
                 <img
                     src={onlineImage}

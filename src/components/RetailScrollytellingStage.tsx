@@ -124,9 +124,21 @@ export default function RetailScrollytellingStage(props: Props) {
                 }
             }
         }
+        let scrollRaf = 0
+        const scheduleScroll = () => {
+            if (!scrollRaf) {
+                scrollRaf = requestAnimationFrame(() => {
+                    scrollRaf = 0
+                    onScroll()
+                })
+            }
+        }
         onScroll()
-        window.addEventListener("scroll", onScroll, { passive: true })
-        return () => window.removeEventListener("scroll", onScroll)
+        window.addEventListener("scroll", scheduleScroll, { passive: true })
+        return () => {
+            if (scrollRaf) cancelAnimationFrame(scrollRaf)
+            window.removeEventListener("scroll", scheduleScroll)
+        }
     }, [isCanvas, enableMotion, manualLock])
 
     const animateOn = enableMotion && !isCanvas && inView
@@ -173,14 +185,13 @@ export default function RetailScrollytellingStage(props: Props) {
                         padding: isCompact ? "56px 20px 118px 20px" : "80px 48px 132px 268px",
                         color: "#F7F7EE",
                         overflow: "hidden",
-                        willChange: "transform",
                     }}
                 >
                 <div
                     ref={bgRef}
-                    style={{ position: "absolute", inset: "-3%", transform: "scale(1.03)", transition: "transform 220ms ease-out", willChange: "transform" }}
+                    style={{ position: "absolute", inset: "-3%", transform: "scale(1.03)", transition: "transform 220ms ease-out" }}
                 >
-                    <img
+                    <img decoding="async"
                         src={retailImage}
                         alt="Renaissance teal damask gallery with framed skateboards and POS stand"
                         data-img-tag={imageTagRetail}
@@ -417,7 +428,7 @@ export default function RetailScrollytellingStage(props: Props) {
                         { tag: "CLIENTELING", title: "Unified VIP profiles", body: "See online browse history, fit notes, and loyalty tier right at the store counter.", pos: "80% 75%" },
                     ].map((c) => (
                         <div key={c.title} style={{ position: "relative", padding: 14, overflow: "hidden", backgroundColor: "#1A1B16" }}>
-                            <img
+                            <img decoding="async"
                                 src={oilSilkTexture}
                                 alt=""
                                 style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: c.pos, filter: "brightness(0.8)" }}

@@ -91,9 +91,21 @@ export default function ShippingStage(props: Props) {
                 pinEl.style.visibility = "visible"
             }
         }
+        let scrollRaf = 0
+        const scheduleScroll = () => {
+            if (!scrollRaf) {
+                scrollRaf = requestAnimationFrame(() => {
+                    scrollRaf = 0
+                    onScroll()
+                })
+            }
+        }
         onScroll()
-        window.addEventListener("scroll", onScroll, { passive: true })
-        return () => window.removeEventListener("scroll", onScroll)
+        window.addEventListener("scroll", scheduleScroll, { passive: true })
+        return () => {
+            if (scrollRaf) cancelAnimationFrame(scrollRaf)
+            window.removeEventListener("scroll", scheduleScroll)
+        }
     }, [isCanvas])
 
     const animateOn = enableMotion && !isCanvas && inView
@@ -137,14 +149,13 @@ export default function ShippingStage(props: Props) {
                         minHeight: isCompact ? 620 : 720,
                         color: "#F7F7EE",
                         overflow: "hidden",
-                        willChange: "transform",
                     }}
                 >
                     <div
                         ref={bgRef}
-                        style={{ position: "absolute", inset: "-3%", transition: "transform 220ms ease-out", willChange: "transform" }}
+                        style={{ position: "absolute", inset: "-3%", transition: "transform 220ms ease-out" }}
                     >
-                        <img
+                        <img decoding="async"
                             src={shippingImage}
                             alt="Olive twilight Renaissance tower with glowing golden skeleton key"
                             data-img-tag={imageTagShipping}

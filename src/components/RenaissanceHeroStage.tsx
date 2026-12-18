@@ -174,31 +174,51 @@ export default function RenaissanceHeroStage(props: Props) {
 
     useEffect(() => {
         if (isCanvas || typeof window === "undefined") return
-        const onScroll = () => {
+        let rafId = 0
+        let lastP = -1
+        let wasHidden = false
+        const run = () => {
+            rafId = 0
             const track = trackRef.current
             if (!track) return
             const rect = track.getBoundingClientRect()
             const vh = window.innerHeight || 900
+            const stageEl = stageRef.current
+            if (rect.bottom < -180) {
+                if (!wasHidden) {
+                    if (stageEl) stageEl.style.visibility = "hidden"
+                    if (lastP !== 1) { lastP = 1; setLiveScrollP(1) }
+                    wasHidden = true
+                }
+                return
+            }
+            wasHidden = false
             const scrollable = Math.max(track.offsetHeight - vh, 1)
             const p = Math.min(Math.max(-rect.top / scrollable, 0), 1)
-            setLiveScrollP(p)
-
-            // Keep Chapter I (Sidekick) pinned behind the rising #F7F7EE Parchment sheet so the paper physically wipes UP over Sidekick!
-            const stageEl = stageRef.current
+            if (Math.abs(p - lastP) > 0.0025) {
+                lastP = p
+                setLiveScrollP(p)
+            }
             if (stageEl) {
                 if (rect.bottom < vh) {
                     const exitDist = Math.min(Math.max(vh - rect.bottom, 0), vh + 120)
                     stageEl.style.transform = "translate3d(0," + exitDist.toFixed(1) + "px,0)"
-                    stageEl.style.visibility = rect.bottom < -140 ? "hidden" : "visible"
+                    stageEl.style.visibility = "visible"
                 } else {
                     stageEl.style.transform = "translate3d(0,0,0)"
                     stageEl.style.visibility = "visible"
                 }
             }
         }
-        onScroll()
+        const onScroll = () => {
+            if (!rafId) rafId = requestAnimationFrame(run)
+        }
+        run()
         window.addEventListener("scroll", onScroll, { passive: true })
-        return () => window.removeEventListener("scroll", onScroll)
+        return () => {
+            if (rafId) cancelAnimationFrame(rafId)
+            window.removeEventListener("scroll", onScroll)
+        }
     }, [isCanvas])
 
     // Canvas 1: Subtle Hero Golden Sun Motes
@@ -384,8 +404,12 @@ export default function RenaissanceHeroStage(props: Props) {
     const firstChar = sidekickLead ? sidekickLead.charAt(0) : "S"
     const restText = sidekickLead ? sidekickLead.slice(1) : ""
 
+    const lastMouseTs = useRef(0)
     const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
         if (!animateOn) return
+        const now = performance.now()
+        if (now - lastMouseTs.current < 65) return
+        lastMouseTs.current = now
         const r = e.currentTarget.getBoundingClientRect()
         setMouse({
             x: (e.clientX - r.left) / r.width - 0.5,
@@ -418,14 +442,14 @@ export default function RenaissanceHeroStage(props: Props) {
                         <feTurbulence
                             type="fractalNoise"
                             baseFrequency="0.015 0.017"
-                            numOctaves="5"
+                            numOctaves="2"
                             seed="19"
                             result="noise"
                         />
                         <feDisplacementMap
                             in="SourceGraphic"
                             in2="noise"
-                            scale={turbScale}
+                            scale={72}
                             xChannelSelector="R"
                             yChannelSelector="G"
                         />
@@ -438,7 +462,7 @@ export default function RenaissanceHeroStage(props: Props) {
                             cy={burnCy}
                             r={Math.max(0, burnRadius)}
                             fill="white"
-                            filter="url(#paperBurnFibers)"
+                            filter={burnActive ? "url(#paperBurnFibers)" : undefined}
                         />
                     </mask>
                 </defs>
@@ -685,8 +709,7 @@ export default function RenaissanceHeroStage(props: Props) {
                                 flexDirection: "column",
                                 justifyContent: "space-between",
                                 backgroundColor: "rgba(18, 19, 12, 0.44)",
-                                backdropFilter: "blur(6px)",
-                            }}
+                                }}
                         >
                             <svg width={frameW} height={frameH} viewBox={`0 0 ${frameW} ${frameH}`} fill="none" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
                                 <rect x="0.5" y="0.5" width={frameW - 1} height={frameH - 1} stroke="#F7F7EE" strokeOpacity="0.74" strokeWidth="1" />
@@ -741,7 +764,7 @@ export default function RenaissanceHeroStage(props: Props) {
                             onClick={() => setIntroKey((k) => k + 1)}
                             style={{
                                 position: "absolute", right: 20, bottom: 20, zIndex: 8,
-                                background: "rgba(18,19,12,0.58)", backdropFilter: "blur(6px)", color: "#F7F7EE",
+                                background: "rgba(18,19,12,0.58)", color: "#F7F7EE",
                                 border: "1px solid rgba(247,247,238,0.32)", borderRadius: 9999,
                                 padding: "6px 12px", fontSize: 11, fontWeight: 700, cursor: "pointer",
                             }}

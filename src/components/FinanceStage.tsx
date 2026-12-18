@@ -84,9 +84,21 @@ export default function FinanceStage(props: Props) {
                 pinEl.style.visibility = "visible"
             }
         }
+        let scrollRaf = 0
+        const scheduleScroll = () => {
+            if (!scrollRaf) {
+                scrollRaf = requestAnimationFrame(() => {
+                    scrollRaf = 0
+                    onScroll()
+                })
+            }
+        }
         onScroll()
-        window.addEventListener("scroll", onScroll, { passive: true })
-        return () => window.removeEventListener("scroll", onScroll)
+        window.addEventListener("scroll", scheduleScroll, { passive: true })
+        return () => {
+            if (scrollRaf) cancelAnimationFrame(scrollRaf)
+            window.removeEventListener("scroll", scheduleScroll)
+        }
     }, [isCanvas])
 
     const firstChar = leadText ? leadText.charAt(0) : "C"
@@ -129,10 +141,9 @@ export default function FinanceStage(props: Props) {
                         minHeight: isCompact ? 620 : 700,
                         color: "#F7F7EE",
                         overflow: "hidden",
-                        willChange: "transform",
                     }}
                 >
-                    <div ref={bgRef} style={{ position: "absolute", inset: "-3%", transition: "transform 220ms ease-out", willChange: "transform" }}>
+                    <div ref={bgRef} style={{ position: "absolute", inset: "-3%", transition: "transform 220ms ease-out" }}>
                         <img
                             src={financeImage}
                             alt=""
