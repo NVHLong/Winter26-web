@@ -1,0 +1,64 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: #05080d;
+  color: #f7f7ee;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #05080d;
+  color: #f7f7ee;
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+}
+
+img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Editorial Sidekick Intro responsive padding */
+.sidekick-editorial-intro {
+  padding: 88px 48px 44px 268px;
+}
+
+@media (max-width: 760px) {
+  .sidekick-editorial-intro {
+    padding: 56px 20px 32px 20px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .docking-sidebar-shell {
+    display: none;
+  }
+}
