@@ -52,40 +52,7 @@ export default function AgenticStage(props: Props) {
     const rootRef = useRef<HTMLDivElement>(null)
     const revealWrapRef = useRef<HTMLDivElement>(null)
 
-    useEffect(() => {
-        if (isCanvas || typeof window === "undefined") return
-        const onScroll = () => {
-            const el = rootRef.current
-            const wrap = revealWrapRef.current
-            if (!el || !wrap) return
-            const rect = el.getBoundingClientRect()
-            const vh = window.innerHeight || 900
-            if (rect.top > 0 && rect.top < vh) {
-                // Counter-shift while #F7F7EE parchment bottom tear peels upward so Agentic waits calmly behind the paper!
-                const shift = -rect.top * 0.42
-                wrap.style.transform = "translate3d(0," + shift.toFixed(1) + "px,0)"
-                wrap.style.visibility = "visible"
-            } else {
-                wrap.style.transform = "translate3d(0,0,0)"
-                wrap.style.visibility = "visible"
-            }
-        }
-        let scrollRaf = 0
-        const scheduleScroll = () => {
-            if (!scrollRaf) {
-                scrollRaf = requestAnimationFrame(() => {
-                    scrollRaf = 0
-                    onScroll()
-                })
-            }
-        }
-        onScroll()
-        window.addEventListener("scroll", scheduleScroll, { passive: true })
-        return () => {
-            if (scrollRaf) cancelAnimationFrame(scrollRaf)
-            window.removeEventListener("scroll", scheduleScroll)
-        }
-    }, [isCanvas])
+    // Zero-JS GPU sticky handled natively by CSS position: sticky
     const bgParallaxRef = useRef<HTMLDivElement>(null)
     const catParallaxRef = useRef<HTMLDivElement>(null)
     const inView = useInViewport(rootRef, "260px")
@@ -169,11 +136,11 @@ export default function AgenticStage(props: Props) {
         >
             {/* Revealed directly underneath the rising bottom torn-paper edge of Sidekick Parchment (JBw0c7vWJ) */}
 
-            <div ref={revealWrapRef} style={{ position: "relative", width: "100%", height: "100%", overflow: "hidden" }}>
+            <div ref={revealWrapRef} style={{ position: isCanvas ? "relative" : "sticky", top: 0, width: "100%", height: "100%", overflow: "hidden" }}>
             {/* Layer 1: Clean 2D Chiaroscuro Stone Arcade Background [IMG-AGENTIC-BG] */}
             <div ref={bgParallaxRef} style={{ position: "absolute", inset: "-3%", transition: "transform 0.25s ease-out" }}>
                 <motion.div
-                    animate={{ scale: animateOn ? [1.015, 1.04, 1.015] : 1.015 }}
+                    animate={{ scale: 1.02 }}
                     transition={{ scale: { duration: 12, repeat: Infinity, ease: "easeInOut" } }}
                     style={{ position: "absolute", inset: 0 }}
                 >

@@ -82,43 +82,7 @@ export default function OperationsStage(props: Props) {
         }
     }, [])
 
-    useEffect(() => {
-        if (isCanvas || typeof window === "undefined") return
-        const onScroll = () => {
-            const track = openerRef.current
-            const pinEl = pinRef.current
-            if (!track || !pinEl) return
-            const rect = track.getBoundingClientRect()
-            const vh = window.innerHeight || 900
-            if (rect.top > 0 && rect.top < vh) {
-                const shift = -rect.top * 0.36
-                pinEl.style.transform = "translate3d(0," + shift.toFixed(1) + "px,0)"
-                pinEl.style.visibility = "visible"
-            } else if (rect.bottom < vh) {
-                const exitDist = Math.min(Math.max(vh - rect.bottom, 0), rect.height + 140)
-                pinEl.style.transform = "translate3d(0," + exitDist.toFixed(1) + "px,0)"
-                pinEl.style.visibility = rect.bottom < -160 ? "hidden" : "visible"
-            } else {
-                pinEl.style.transform = "translate3d(0,0,0)"
-                pinEl.style.visibility = "visible"
-            }
-        }
-        let scrollRaf = 0
-        const scheduleScroll = () => {
-            if (!scrollRaf) {
-                scrollRaf = requestAnimationFrame(() => {
-                    scrollRaf = 0
-                    onScroll()
-                })
-            }
-        }
-        onScroll()
-        window.addEventListener("scroll", scheduleScroll, { passive: true })
-        return () => {
-            if (scrollRaf) cancelAnimationFrame(scrollRaf)
-            window.removeEventListener("scroll", scheduleScroll)
-        }
-    }, [isCanvas])
+    // Zero-JS GPU sticky handled natively by CSS position: sticky
 
     const animateOn = enableMotion && !isCanvas && inView
     const firstChar = leadText ? leadText.charAt(0) : "R"
@@ -158,7 +122,7 @@ export default function OperationsStage(props: Props) {
                 <div
                     ref={pinRef}
                     style={{
-                        position: "relative",
+                        position: isCanvas ? "relative" : "sticky", top: 0,
                         padding: isCompact ? "96px 20px 124px 20px" : "116px 48px 144px 268px",
                         minHeight: isCompact ? 660 : 740,
                         color: "#F7F7EE",

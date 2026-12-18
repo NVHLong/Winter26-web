@@ -36,39 +36,7 @@ export default function OnlineOpenerStage(props: Props) {
     const rootRef = useRef<HTMLDivElement>(null)
     const pinWrapRef = useRef<HTMLDivElement>(null)
 
-    useEffect(() => {
-        if (isCanvas || typeof window === "undefined") return
-        const onScroll = () => {
-            const track = rootRef.current
-            const pinEl = pinWrapRef.current
-            if (!track || !pinEl) return
-            const rect = track.getBoundingClientRect()
-            const vh = window.innerHeight || 900
-            if (rect.bottom < vh) {
-                const exitDist = Math.min(Math.max(vh - rect.bottom, 0), rect.height + 160)
-                pinEl.style.transform = "translate3d(0," + exitDist.toFixed(1) + "px,0)"
-                pinEl.style.visibility = rect.bottom < -180 ? "hidden" : "visible"
-            } else {
-                pinEl.style.transform = "translate3d(0,0,0)"
-                pinEl.style.visibility = "visible"
-            }
-        }
-        let scrollRaf = 0
-        const scheduleScroll = () => {
-            if (!scrollRaf) {
-                scrollRaf = requestAnimationFrame(() => {
-                    scrollRaf = 0
-                    onScroll()
-                })
-            }
-        }
-        onScroll()
-        window.addEventListener("scroll", scheduleScroll, { passive: true })
-        return () => {
-            if (scrollRaf) cancelAnimationFrame(scrollRaf)
-            window.removeEventListener("scroll", scheduleScroll)
-        }
-    }, [isCanvas])
+    // Zero-JS GPU sticky handled natively by CSS position: sticky
     const bgRef = useRef<HTMLDivElement>(null)
     const figRef = useRef<HTMLDivElement>(null)
     const inView = useInViewport(rootRef, "260px")
@@ -117,7 +85,7 @@ export default function OnlineOpenerStage(props: Props) {
             <div
                 ref={pinWrapRef}
                 style={{
-                    position: "relative",
+                    position: isCanvas ? "relative" : "sticky", top: 0,
                     width: "100%",
                     height: "100%",
                     minHeight: 740,

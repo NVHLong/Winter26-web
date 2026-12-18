@@ -199,15 +199,9 @@ export default function RenaissanceHeroStage(props: Props) {
                 lastP = p
                 setLiveScrollP(p)
             }
+            // Pure CSS position:sticky handles pinning on GPU compositor — only hide when scrolled far past Hero!
             if (stageEl) {
-                if (rect.bottom < vh) {
-                    const exitDist = Math.min(Math.max(vh - rect.bottom, 0), vh + 120)
-                    stageEl.style.transform = "translate3d(0," + exitDist.toFixed(1) + "px,0)"
-                    stageEl.style.visibility = "visible"
-                } else {
-                    stageEl.style.transform = "translate3d(0,0,0)"
-                    stageEl.style.visibility = "visible"
-                }
+                stageEl.style.visibility = rect.bottom < -180 ? "hidden" : "visible"
             }
         }
         const onScroll = () => {
@@ -430,43 +424,7 @@ export default function RenaissanceHeroStage(props: Props) {
             }}
         >
             <style>{ORBIT_CSS}</style>
-
-            {/* Shared SVG Fractal Paper-Burn Filter + Mask (Zero dots, Zero stars — pure organic burning parchment!) */}
-            <svg
-                width="0"
-                height="0"
-                style={{ position: "absolute", width: 0, height: 0, overflow: "hidden", pointerEvents: "none" }}
-            >
-                <defs>
-                    <filter id="paperBurnFibers" filterUnits="userSpaceOnUse" x="-120" y="-120" width={stageSize.w + 240} height={stageSize.h + 240} colorInterpolationFilters="sRGB">
-                        <feTurbulence
-                            type="fractalNoise"
-                            baseFrequency="0.015 0.017"
-                            numOctaves="2"
-                            seed="19"
-                            result="noise"
-                        />
-                        <feDisplacementMap
-                            in="SourceGraphic"
-                            in2="noise"
-                            scale={72}
-                            xChannelSelector="R"
-                            yChannelSelector="G"
-                        />
-                    </filter>
-
-                    <mask id="paperBurnHoleMask" maskUnits="userSpaceOnUse" x="0" y="0" width={stageSize.w} height={stageSize.h}>
-                        <rect x="0" y="0" width={stageSize.w} height={stageSize.h} fill="black" />
-                        <circle
-                            cx={burnCx}
-                            cy={burnCy}
-                            r={Math.max(0, burnRadius)}
-                            fill="white"
-                            filter={burnActive ? "url(#paperBurnFibers)" : undefined}
-                        />
-                    </mask>
-                </defs>
-            </svg>
+            {/* Pre-baked GPU Paper-Burn Textures replace CPU feTurbulence for locked 60fps! */}
 
             {/* STICKY 100VH CINEMA STAGE */}
             <div
@@ -775,7 +733,7 @@ export default function RenaissanceHeroStage(props: Props) {
                 </div>
 
                 {/* ======================================================================== */}
-                {/* LAYER B: CHAPTER I (#sidekick) REVEALED THROUGH ORGANIC PAPER-BURN HOLE  */}
+                {/* LAYER B: CHAPTER I (#sidekick) REVEALED THROUGH GPU PAPER-BURN MASK      */}
                 {/* ======================================================================== */}
                 <div
                     id="sidekick"
@@ -785,8 +743,18 @@ export default function RenaissanceHeroStage(props: Props) {
                         zIndex: 10,
                         backgroundColor: "#04070E",
                         color: "#F7F7EE",
-                        mask: burnP >= 0.99 ? "none" : "url(#paperBurnHoleMask)",
-                        WebkitMask: burnP >= 0.99 ? "none" : "url(#paperBurnHoleMask)",
+                        ...(burnP >= 0.99
+                            ? { maskImage: "none", WebkitMaskImage: "none" }
+                            : {
+                                  maskImage: "url('./paper-burn-mask.png')",
+                                  WebkitMaskImage: "url('./paper-burn-mask.png')",
+                                  maskRepeat: "no-repeat",
+                                  WebkitMaskRepeat: "no-repeat",
+                                  maskPosition: `${(burnCx - (burnRadius / 0.34) * 0.5).toFixed(1)}px ${(burnCy - (burnRadius / 0.34) * 0.5).toFixed(1)}px`,
+                                  WebkitMaskPosition: `${(burnCx - (burnRadius / 0.34) * 0.5).toFixed(1)}px ${(burnCy - (burnRadius / 0.34) * 0.5).toFixed(1)}px`,
+                                  maskSize: `${Math.max(1, burnRadius / 0.34).toFixed(1)}px ${Math.max(1, burnRadius / 0.34).toFixed(1)}px`,
+                                  WebkitMaskSize: `${Math.max(1, burnRadius / 0.34).toFixed(1)}px ${Math.max(1, burnRadius / 0.34).toFixed(1)}px`,
+                              }),
                         opacity: burnP <= 0.005 ? 0 : 1,
                         pointerEvents: burnP < 0.55 ? "none" : "auto",
                     }}
@@ -1092,90 +1060,55 @@ export default function RenaissanceHeroStage(props: Props) {
                 {/* ZERO circular dots, ZERO 4-point stars — authentic burning parchment!    */}
                 {/* ======================================================================== */}
                 {(burnActive || igniteFlash > 0.01) && (
-                    <svg
+                    <div
                         data-fx-tag={effectTagPaperBurn}
-                        viewBox={`0 0 ${stageSize.w} ${stageSize.h}`}
                         style={{
                             position: "absolute",
                             inset: 0,
-                            width: "100%",
-                            height: "100%",
                             pointerEvents: "none",
                             zIndex: 16,
-                            overflow: "visible",
+                            overflow: "hidden",
                         }}
                     >
-                        <defs>
-                            <radialGradient id="ignitePaperCore" cx="50%" cy="50%" r="50%">
-                                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
-                                <stop offset="38%" stopColor="#FFFFFF" stopOpacity="0.96" />
-                                <stop offset="64%" stopColor="#E2E8F0" stopOpacity="0.62" />
-                                <stop offset="86%" stopColor="#CBD5E1" stopOpacity="0.22" />
-                                <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
-                            </radialGradient>
-                        </defs>
-
-                        {/* 1. Near-touch fingertip gap ignition flare (organic displaced white-hot burn spot) */}
+                        {/* 1. Near-touch fingertip gap pure-white ignition flash (100% GPU radial gradient) */}
                         {igniteFlash > 0.01 && (
-                            <circle
-                                cx={burnCx}
-                                cy={burnCy}
-                                r={44 + igniteFlash * 95}
-                                fill="url(#ignitePaperCore)"
-                                opacity={igniteFlash}
-                                filter="url(#paperBurnFibers)"
+                            <div
+                                style={{
+                                    position: "absolute",
+                                    left: burnCx,
+                                    top: burnCy,
+                                    width: 280,
+                                    height: 280,
+                                    borderRadius: "50%",
+                                    background:
+                                        "radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0.94) 36%, rgba(226,232,240,0.55) 64%, rgba(255,255,255,0) 100%)",
+                                    opacity: igniteFlash,
+                                    transform: `translate3d(-50%, -50%, 0) scale(${(0.32 + igniteFlash * 0.72).toFixed(3)})`,
+                                }}
                             />
                         )}
 
-                        {/* 2. Authentic 4-Layer Burning Paper Edge (matched 1:1 to #paperBurnHoleMask) */}
+                        {/* 2. Pre-baked GPU Pure-White Luminous Burning Fiber Edge (1:1 matched to paper-burn-mask.png) */}
                         {burnActive && (
-                            <g filter="url(#paperBurnFibers)">
-                                {/* Layer 1: Subtle cool dark ash depth edge */}
-                                <circle
-                                    cx={burnCx}
-                                    cy={burnCy}
-                                    r={burnRadius + 10}
-                                    fill="none"
-                                    stroke="#0F172A"
-                                    strokeWidth="28"
-                                    strokeOpacity="0.46"
-                                    style={{ filter: "blur(9px)" }}
-                                />
-                                {/* Layer 2: Wide luminous silver-white atmospheric halo */}
-                                <circle
-                                    cx={burnCx}
-                                    cy={burnCy}
-                                    r={burnRadius + 3}
-                                    fill="none"
-                                    stroke="#E2E8F0"
-                                    strokeWidth="22"
-                                    strokeOpacity="0.82"
-                                    style={{ filter: "blur(8px)" }}
-                                />
-                                {/* Layer 3: Bright pure-white light ring */}
-                                <circle
-                                    cx={burnCx}
-                                    cy={burnCy}
-                                    r={burnRadius}
-                                    fill="none"
-                                    stroke="#FFFFFF"
-                                    strokeWidth="9"
-                                    strokeOpacity="0.96"
-                                    style={{ filter: "blur(2.5px)" }}
-                                />
-                                {/* Layer 4: Incandescent pure-white core */}
-                                <circle
-                                    cx={burnCx}
-                                    cy={burnCy}
-                                    r={Math.max(1, burnRadius - 1)}
-                                    fill="none"
-                                    stroke="#FFFFFF"
-                                    strokeWidth="3.6"
-                                    strokeOpacity="1"
-                                />
-                            </g>
+                            <img
+                                src="./paper-burn-glow.png"
+                                alt=""
+                                aria-hidden="true"
+                                decoding="async"
+                                style={{
+                                    position: "absolute",
+                                    left: burnCx,
+                                    top: burnCy,
+                                    width: 1024,
+                                    height: 1024,
+                                    maxWidth: "none",
+                                    display: "block",
+                                    mixBlendMode: "screen",
+                                    transform: `translate3d(-50%, -50%, 0) scale(${(Math.max(4, burnRadius / 0.34) / 1024).toFixed(4)})`,
+                                }}
+                            />
                         )}
-                    </svg>
+                    </div>
                 )}
 
                 {/* ======================================================================== */}
