@@ -148,19 +148,20 @@ export default function OperationsStage(props: Props) {
                         />
                     </div>
 
-                    {/* [IMG-OPS-SPHERE] + [FX-OPS-SPHERE-ROTATE] Separated LARGE antique brass armillary sphere gently rotating! */}
+                    {/* [FX-OPS-ORBITAL-RINGS] 2.5D Concentric Golden Celestial Orbits + Twinkling Stars over intact brass sphere */}
                     <div
                         ref={sphereRef}
-                        data-fx-tag="[FX-OPS-BRASS-GLOW]"
+                        data-fx-tag="[FX-OPS-ORBITAL-RINGS]"
                         style={{
                             position: "absolute",
                             inset: 0,
                             zIndex: 2,
                             pointerEvents: "none",
                             overflow: "hidden",
+                            transition: "transform 220ms ease-out",
                         }}
                     >
-                        {/* Warm antique brass shimmer breathing softly over the intact armillary sphere */}
+                        {/* Warm antique brass ambient glow */}
                         <motion.div
                             animate={animateOn ? { opacity: [0.16, 0.36, 0.16], scale: [0.96, 1.05, 0.96] } : { opacity: 0.2 }}
                             transition={{ duration: 6.8, repeat: Infinity, ease: "easeInOut" }}
@@ -175,6 +176,70 @@ export default function OperationsStage(props: Props) {
                                 mixBlendMode: "screen",
                             }}
                         />
+
+                        {/* 3 Concentric Golden Celestial Rings rotating smoothly at independent speeds */}
+                        <svg
+                            viewBox="0 0 560 560"
+                            style={{
+                                position: "absolute",
+                                right: isCompact ? "-6%" : "3%",
+                                top: isCompact ? "8%" : "3%",
+                                width: isCompact ? 340 : 520,
+                                height: isCompact ? 340 : 520,
+                                opacity: 0.65,
+                            }}
+                        >
+                            <motion.g
+                                animate={animateOn ? { rotate: 360 } : undefined}
+                                transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
+                                style={{ transformOrigin: "280px 280px" }}
+                            >
+                                <circle cx="280" cy="280" r="248" fill="none" stroke="#F6D07C" strokeWidth="0.9" strokeDasharray="6 10" strokeOpacity="0.55" />
+                                <circle cx="280" cy="32" r="3.5" fill="#FFF2C6" />
+                            </motion.g>
+                            <motion.g
+                                animate={animateOn ? { rotate: -360 } : undefined}
+                                transition={{ duration: 34, repeat: Infinity, ease: "linear" }}
+                                style={{ transformOrigin: "280px 280px" }}
+                            >
+                                <ellipse cx="280" cy="280" rx="224" ry="96" fill="none" stroke="#EAB85E" strokeWidth="1" strokeOpacity="0.6" />
+                                <circle cx="504" cy="280" r="3" fill="#FFD88A" />
+                            </motion.g>
+                            <motion.g
+                                animate={animateOn ? { rotate: 360 } : undefined}
+                                transition={{ duration: 26, repeat: Infinity, ease: "linear" }}
+                                style={{ transformOrigin: "280px 280px" }}
+                            >
+                                <ellipse cx="280" cy="280" rx="184" ry="184" fill="none" stroke="#F7F7EE" strokeWidth="0.7" strokeDasharray="2 14" strokeOpacity="0.45" />
+                                <circle cx="96" cy="280" r="2.6" fill="#FFFFFF" />
+                            </motion.g>
+                        </svg>
+
+                        {/* Twinkling starfield dots */}
+                        {[
+                            { x: "14%", y: "18%", s: 2.5, d: 0 },
+                            { x: "28%", y: "12%", s: 2.0, d: 0.9 },
+                            { x: "44%", y: "20%", s: 3.0, d: 1.6 },
+                            { x: "56%", y: "11%", s: 2.2, d: 0.4 },
+                            { x: "38%", y: "74%", s: 2.4, d: 2.1 },
+                            { x: "52%", y: "68%", s: 2.0, d: 1.2 },
+                        ].map((st, idx) => (
+                            <motion.span
+                                key={idx}
+                                animate={animateOn ? { opacity: [0.15, 0.95, 0.15], scale: [0.75, 1.35, 0.75] } : { opacity: 0.3 }}
+                                transition={{ duration: 3.2 + idx * 0.5, delay: st.d, repeat: Infinity, ease: "easeInOut" }}
+                                style={{
+                                    position: "absolute",
+                                    left: st.x,
+                                    top: st.y,
+                                    width: st.s,
+                                    height: st.s,
+                                    borderRadius: "50%",
+                                    backgroundColor: "#FFF5D6",
+                                    boxShadow: "0 0 8px rgba(255,224,148,0.8)",
+                                }}
+                            />
+                        ))}
                     </div>
 
                     <div style={{ position: "relative", zIndex: 4, maxWidth: 880 }}>

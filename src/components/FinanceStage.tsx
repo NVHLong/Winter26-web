@@ -123,33 +123,58 @@ export default function FinanceStage(props: Props) {
                             }}
                         />
                     </div>
-                    {/* [IMG-FINANCE-LADY] + [FX-FINANCE-LADY-MOTION] Separate 2.5D Regal Lady with Balance iPhone (zIndex: 3, between orbiting coins!) */}
+                    {/* [FX-FINANCE-SCREEN-GLOW] Pulsing mint-green Balance screen glow + foreground coins parallax */}
                     <div
                         ref={ladyRef}
                         data-fx-tag="[FX-FINANCE-SCREEN-GLOW]"
                         style={{
                             position: "absolute",
                             inset: 0,
-                            zIndex: 2,
+                            zIndex: 4,
                             pointerEvents: "none",
                             overflow: "hidden",
+                            transition: "transform 200ms ease-out",
                         }}
                     >
                         {/* Soft pulsing Shopify Balance mint-green glow reflecting from the iPhone screen */}
                         <motion.div
-                            animate={animateOn ? { opacity: [0.18, 0.44, 0.18], scale: [0.95, 1.08, 0.95] } : { opacity: 0.22 }}
+                            animate={animateOn ? { opacity: [0.22, 0.52, 0.22], scale: [0.95, 1.1, 0.95] } : { opacity: 0.24 }}
                             transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
                             style={{
                                 position: "absolute",
                                 right: isCompact ? "6%" : "7%",
                                 top: isCompact ? "44%" : "42%",
-                                width: 230,
-                                height: 260,
+                                width: 250,
+                                height: 280,
                                 borderRadius: "50%",
-                                background: "radial-gradient(circle, rgba(110,231,183,0.42) 0%, rgba(52,211,153,0.12) 48%, rgba(52,211,153,0) 74%)",
+                                background: "radial-gradient(circle, rgba(110,231,183,0.48) 0%, rgba(52,211,153,0.16) 48%, rgba(52,211,153,0) 74%)",
                                 mixBlendMode: "screen",
                             }}
                         />
+                        {/* Shimmering gold dust sparkles orbiting with the coins on high-depth parallax */}
+                        {[
+                            { x: "50%", y: "28%", s: 3, d: 3.4, del: 0.2 },
+                            { x: "61%", y: "12%", s: 2.5, d: 4.1, del: 0.8 },
+                            { x: "74%", y: "9%", s: 3.2, d: 3.7, del: 1.4 },
+                            { x: "82%", y: "20%", s: 2.4, d: 4.4, del: 0.5 },
+                            { x: "58%", y: "34%", s: 2.2, d: 3.9, del: 1.9 },
+                        ].map((sp, idx) => (
+                            <motion.span
+                                key={"fsp" + idx}
+                                animate={animateOn ? { opacity: [0.1, 1, 0.1], scale: [0.6, 1.4, 0.6] } : { opacity: 0.2 }}
+                                transition={{ duration: sp.d, delay: sp.del, repeat: Infinity, ease: "easeInOut" }}
+                                style={{
+                                    position: "absolute",
+                                    left: sp.x,
+                                    top: sp.y,
+                                    width: sp.s,
+                                    height: sp.s,
+                                    borderRadius: "50%",
+                                    backgroundColor: "#FFF4C2",
+                                    boxShadow: "0 0 10px 2px rgba(246, 206, 98, 0.85)",
+                                }}
+                            />
+                        ))}
                     </div>
                     <div
                         style={{

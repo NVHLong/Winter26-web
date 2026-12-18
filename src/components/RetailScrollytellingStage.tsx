@@ -80,6 +80,7 @@ export default function RetailScrollytellingStage(props: Props) {
     const scrollyRef = useRef<HTMLDivElement>(null)
     const galleryPinRef = useRef<HTMLDivElement>(null)
     const bgRef = useRef<HTMLDivElement>(null)
+    const fgDovesRef = useRef<HTMLDivElement>(null)
     const inView = useInViewport(rootRef, "260px")
     const [activeStep, setActiveStep] = useState(0)
     const [scrollPct, setScrollPct] = useState(0.18)
@@ -171,6 +172,7 @@ export default function RetailScrollytellingStage(props: Props) {
                     const mx = (e.clientX - r.left) / r.width - 0.5
                     const my = (e.clientY - r.top) / r.height - 0.5
                     bgRef.current.style.transform = "translate3d(" + (-mx * 12).toFixed(1) + "px," + (-my * 8).toFixed(1) + "px,0) scale(1.03)"
+                    if (fgDovesRef.current) fgDovesRef.current.style.transform = "translate3d(" + (mx * 24).toFixed(1) + "px," + (my * 14).toFixed(1) + "px,0)"
                 }}
                 style={{
                     position: "relative",
@@ -213,33 +215,53 @@ export default function RetailScrollytellingStage(props: Props) {
                             transition: "background 500ms ease",
                         }}
                     />
-                    {/* [FX-RETAIL-DOVES] Stylized Renaissance white doves gliding across the gallery on Steps 2-3 */}
-                    <div
-                        data-fx-tag="[FX-RETAIL-DOVES]"
+                    {/* [FX-RETAIL-SPOTLIGHT] Sweeping warm museum gallery spotlight across the 3 framed skateboards */}
+                    <motion.div
+                        data-fx-tag="[FX-RETAIL-SPOTLIGHT]"
+                        animate={animateOn ? { x: ["-16%", "22%", "-16%"], opacity: [0.16, 0.38, 0.16] } : { opacity: 0.2 }}
+                        transition={{ duration: 9.2, repeat: Infinity, ease: "easeInOut" }}
                         style={{
                             position: "absolute",
-                            inset: 0,
-                            opacity: activeStep >= 1 ? 0.88 : 0.28,
-                            transition: "opacity 500ms ease",
+                            top: "-8%",
+                            left: "34%",
+                            width: "46%",
+                            height: "116%",
+                            background: "linear-gradient(115deg, rgba(255,232,178,0) 18%, rgba(255,226,164,0.24) 50%, rgba(255,226,164,0) 82%)",
+                            mixBlendMode: "screen",
                             pointerEvents: "none",
                         }}
-                    >
-                        {[
-                            { x: "60%", y: "14%", s: 1.08, d: 0 },
-                            { x: "76%", y: "22%", s: 0.85, d: 1.0 },
-                            { x: "86%", y: "10%", s: 0.72, d: 1.9 },
-                        ].map((dove, i) => (
-                            <motion.svg
-                                key={i}
-                                viewBox="0 0 64 36"
-                                animate={animateOn ? { x: [0, 18, -6, 0], y: [0, -10, 4, 0], rotate: [-4, 5, -4] } : undefined}
-                                transition={{ duration: 6.2 + i * 1.1, delay: dove.d, repeat: Infinity, ease: "easeInOut" }}
-                                style={{ position: "absolute", left: dove.x, top: dove.y, width: 48 * dove.s, height: 28 * dove.s, filter: "drop-shadow(0 4px 10px rgba(255,255,255,0.28))" }}
-                            >
-                                <path d="M4 22 C 16 4, 28 8, 33 18 C 40 6, 52 4, 60 16 C 48 16, 40 22, 33 27 C 24 22, 16 20, 4 22 Z" fill="rgba(247,247,238,0.92)" />
-                            </motion.svg>
-                        ))}
-                    </div>
+                    />
+                </div>
+
+                {/* [FX-RETAIL-DOVES] Multi-depth foreground Renaissance white doves with stronger mouse parallax */}
+                <div
+                    ref={fgDovesRef}
+                    data-fx-tag="[FX-RETAIL-DOVES]"
+                    style={{
+                        position: "absolute",
+                        inset: 0,
+                        zIndex: 3,
+                        opacity: activeStep >= 1 ? 0.92 : 0.42,
+                        transition: "opacity 500ms ease, transform 220ms ease-out",
+                        pointerEvents: "none",
+                    }}
+                >
+                    {[
+                        { x: "58%", y: "12%", s: 1.18, d: 0 },
+                        { x: "75%", y: "22%", s: 0.92, d: 1.0 },
+                        { x: "86%", y: "9%", s: 0.74, d: 1.9 },
+                        { x: "66%", y: "31%", s: 0.64, d: 2.6 },
+                    ].map((dove, i) => (
+                        <motion.svg
+                            key={i}
+                            viewBox="0 0 64 36"
+                            animate={animateOn ? { x: [0, 22, -8, 0], y: [0, -12, 5, 0], rotate: [-4, 5, -4] } : undefined}
+                            transition={{ duration: 5.8 + i * 1.0, delay: dove.d, repeat: Infinity, ease: "easeInOut" }}
+                            style={{ position: "absolute", left: dove.x, top: dove.y, width: 48 * dove.s, height: 28 * dove.s, filter: "drop-shadow(0 6px 14px rgba(255,255,255,0.32))" }}
+                        >
+                            <path d="M4 22 C 16 4, 28 8, 33 18 C 40 6, 52 4, 60 16 C 48 16, 40 22, 33 27 C 24 22, 16 20, 4 22 Z" fill="rgba(247,247,238,0.94)" />
+                        </motion.svg>
+                    ))}
                 </div>
 
                 <div style={{ position: "relative", zIndex: 4, maxWidth: 960 }}>

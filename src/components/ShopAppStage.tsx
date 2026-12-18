@@ -125,33 +125,75 @@ export default function ShopAppStage(props: Props) {
                             }}
                         />
                     </div>
-                    {/* [IMG-SHOP-CHAR] + [FX-SHOP-CHAR-MOTION] Separate 2.5D Botticelli Youth & White Horse */}
+                    {/* [FX-SHOP-PHONE-GLOW] Pulsing violet Shop phone-screen waves + sunlit Tuscan dust on independent parallax plane */}
                     <div
                         ref={charRef}
                         data-fx-tag="[FX-SHOP-PHONE-GLOW]"
                         style={{
                             position: "absolute",
                             inset: 0,
-                            zIndex: 2,
+                            zIndex: 3,
                             pointerEvents: "none",
                             overflow: "hidden",
+                            transition: "transform 220ms ease-out",
                         }}
                     >
-                        {/* Pulsing Shop violet screen-light softly illuminating the youth's face & phone */}
                         <motion.div
-                            animate={animateOn ? { opacity: [0.18, 0.44, 0.18], scale: [0.96, 1.07, 0.96] } : { opacity: 0.22 }}
+                            animate={animateOn ? { opacity: [0.2, 0.48, 0.2], scale: [0.96, 1.08, 0.96] } : { opacity: 0.22 }}
                             transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
                             style={{
                                 position: "absolute",
-                                left: isCompact ? "34%" : "44%",
-                                top: isCompact ? "20%" : "22%",
-                                width: 280,
-                                height: 280,
+                                left: isCompact ? "34%" : "43%",
+                                top: isCompact ? "20%" : "21%",
+                                width: 300,
+                                height: 300,
                                 borderRadius: "50%",
-                                background: "radial-gradient(circle, rgba(168,118,255,0.44) 0%, rgba(124,77,255,0.14) 48%, rgba(124,77,255,0) 74%)",
+                                background: "radial-gradient(circle, rgba(168,118,255,0.48) 0%, rgba(124,77,255,0.16) 48%, rgba(124,77,255,0) 74%)",
                                 mixBlendMode: "screen",
                             }}
                         />
+                        {/* Expanding Shop violet pulse rings radiating from the smartphone */}
+                        {[0, 1.6].map((del, i) => (
+                            <motion.span
+                                key={i}
+                                animate={animateOn ? { scale: [0.4, 1.65], opacity: [0.55, 0] } : { opacity: 0 }}
+                                transition={{ duration: 3.2, delay: del, repeat: Infinity, ease: "easeOut" }}
+                                style={{
+                                    position: "absolute",
+                                    left: isCompact ? "44%" : "49%",
+                                    top: isCompact ? "28%" : "30%",
+                                    width: 110,
+                                    height: 110,
+                                    borderRadius: "50%",
+                                    border: "1.2px solid rgba(196, 152, 255, 0.72)",
+                                }}
+                            />
+                        ))}
+                        {/* Sunlit Tuscan golden pollen motes drifting across the foreground */}
+                        {[
+                            { x: "56%", y: "24%", s: 2.8, d: 6.2, del: 0 },
+                            { x: "68%", y: "18%", s: 2.2, d: 7.4, del: 0.8 },
+                            { x: "79%", y: "34%", s: 3.0, d: 6.8, del: 1.5 },
+                            { x: "62%", y: "58%", s: 2.4, d: 7.1, del: 0.4 },
+                            { x: "86%", y: "48%", s: 2.6, d: 6.5, del: 1.9 },
+                            { x: "74%", y: "66%", s: 2.0, d: 5.9, del: 1.1 },
+                        ].map((m, idx) => (
+                            <motion.span
+                                key={"sm" + idx}
+                                animate={animateOn ? { x: [0, 18, -6, 0], y: [0, -22, -34, 0], opacity: [0.12, 0.85, 0.12] } : { opacity: 0.2 }}
+                                transition={{ duration: m.d, delay: m.del, repeat: Infinity, ease: "easeInOut" }}
+                                style={{
+                                    position: "absolute",
+                                    left: m.x,
+                                    top: m.y,
+                                    width: m.s,
+                                    height: m.s,
+                                    borderRadius: "50%",
+                                    backgroundColor: "#FFF3D1",
+                                    boxShadow: "0 0 8px rgba(255, 226, 152, 0.8)",
+                                }}
+                            />
+                        ))}
                     </div>
                     <div
                         style={{

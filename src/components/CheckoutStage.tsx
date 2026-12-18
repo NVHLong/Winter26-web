@@ -55,6 +55,7 @@ export default function CheckoutStage(props: Props) {
     const openerRef = useRef<HTMLDivElement>(null)
     const pinRef = useRef<HTMLDivElement>(null)
     const bgRef = useRef<HTMLDivElement>(null)
+    const bfRef = useRef<HTMLDivElement>(null)
     const inView = useInViewport(rootRef, "260px")
     const [modeIdx, setModeIdx] = useState(0)
     const [isCompact, setIsCompact] = useState(false)
@@ -103,6 +104,7 @@ export default function CheckoutStage(props: Props) {
                     const mx = (e.clientX - r.left) / r.width - 0.5
                     const my = (e.clientY - r.top) / r.height - 0.5
                     bgRef.current.style.transform = "translate3d(" + (-mx * 14).toFixed(1) + "px," + (-my * 8).toFixed(1) + "px,0)"
+                    if (bfRef.current) bfRef.current.style.transform = "translate3d(" + (mx * 24).toFixed(1) + "px," + (my * 14).toFixed(1) + "px,0)"
                 }}
                 style={{ position: "relative", zIndex: 1, overflow: "visible" }}
             >
@@ -133,31 +135,53 @@ export default function CheckoutStage(props: Props) {
                                 background: "linear-gradient(90deg, rgba(12,13,10,0.88) 0%, rgba(12,13,10,0.56) 52%, rgba(12,13,10,0.16) 100%)",
                             }}
                         />
-                        {/* [FX-CHECKOUT-BUTTERFLIES] Two animated flapping cobalt-blue Morpho butterflies */}
-                        <div data-fx-tag="[FX-CHECKOUT-BUTTERFLIES]" style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 3 }}>
-                            {[
-                                { x: "66%", y: "24%", size: 46, dur: 6.4, delay: 0, rot: -14 },
-                                { x: "78%", y: "42%", size: 36, dur: 5.2, delay: 1.3, rot: 12 },
-                            ].map((bf, i) => (
-                                <motion.div
-                                    key={i}
-                                    animate={animateOn ? { x: [0, 22, -14, 10, 0], y: [0, -18, -6, 12, 0], rotate: [bf.rot - 8, bf.rot + 10, bf.rot - 4, bf.rot - 8] } : undefined}
-                                    transition={{ duration: bf.dur, delay: bf.delay, repeat: Infinity, ease: "easeInOut" }}
-                                    style={{ position: "absolute", left: bf.x, top: bf.y, width: bf.size, height: bf.size }}
+                        {/* [FX-CHECKOUT-PRISM] Subtle rainbow prism light refraction + flickering candle warmth */}
+                        <motion.div
+                            data-fx-tag="[FX-CHECKOUT-PRISM]"
+                            animate={animateOn ? { opacity: [0.22, 0.56, 0.28, 0.64, 0.22], scale: [0.95, 1.08, 0.98, 1.1, 0.95] } : { opacity: 0.28 }}
+                            transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
+                            style={{
+                                position: "absolute",
+                                right: isCompact ? "4%" : "6%",
+                                bottom: isCompact ? "14%" : "18%",
+                                width: 280,
+                                height: 220,
+                                borderRadius: "50%",
+                                background: "radial-gradient(circle at 38% 50%, rgba(255,212,118,0.48) 0%, rgba(167,139,250,0.22) 38%, rgba(56,189,248,0.18) 58%, rgba(255,255,255,0) 78%)",
+                                mixBlendMode: "screen",
+                                pointerEvents: "none",
+                            }}
+                        />
+                    </div>
+
+                    {/* [FX-CHECKOUT-BUTTERFLIES] Foreground Morpho butterflies on independent high-depth parallax plane */}
+                    <div
+                        ref={bfRef}
+                        data-fx-tag="[FX-CHECKOUT-BUTTERFLIES]"
+                        style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 3, transition: "transform 200ms ease-out" }}
+                    >
+                        {[
+                            { x: "65%", y: "22%", size: 50, dur: 6.4, delay: 0, rot: -14 },
+                            { x: "79%", y: "41%", size: 36, dur: 5.2, delay: 1.3, rot: 12 },
+                        ].map((bf, i) => (
+                            <motion.div
+                                key={i}
+                                animate={animateOn ? { x: [0, 26, -16, 12, 0], y: [0, -20, -6, 14, 0], rotate: [bf.rot - 8, bf.rot + 10, bf.rot - 4, bf.rot - 8] } : undefined}
+                                transition={{ duration: bf.dur, delay: bf.delay, repeat: Infinity, ease: "easeInOut" }}
+                                style={{ position: "absolute", left: bf.x, top: bf.y, width: bf.size, height: bf.size }}
+                            >
+                                <motion.svg
+                                    viewBox="0 0 64 56"
+                                    animate={animateOn ? { scaleX: [1, 0.28, 1] } : undefined}
+                                    transition={{ duration: 0.42 + i * 0.08, repeat: Infinity, ease: "easeInOut" }}
+                                    style={{ width: "100%", height: "100%", filter: "drop-shadow(0 8px 16px rgba(37, 99, 235, 0.62))" }}
                                 >
-                                    <motion.svg
-                                        viewBox="0 0 64 56"
-                                        animate={animateOn ? { scaleX: [1, 0.28, 1] } : undefined}
-                                        transition={{ duration: 0.42 + i * 0.08, repeat: Infinity, ease: "easeInOut" }}
-                                        style={{ width: "100%", height: "100%", filter: "drop-shadow(0 6px 12px rgba(37, 99, 235, 0.55))" }}
-                                    >
-                                        <path d="M32 28 C 22 6, 4 6, 6 24 C 8 34, 18 35, 29 31 C 16 36, 12 48, 22 50 C 28 51, 31 40, 32 34 Z" fill="#2563EB" stroke="#93C5FD" strokeWidth="1.2" />
-                                        <path d="M32 28 C 42 6, 60 6, 58 24 C 56 34, 46 35, 35 31 C 48 36, 52 48, 42 50 C 36 51, 33 40, 32 34 Z" fill="#1D4ED8" stroke="#93C5FD" strokeWidth="1.2" />
-                                        <ellipse cx="32" cy="30" rx="2.2" ry="12" fill="#0F172A" />
-                                    </motion.svg>
-                                </motion.div>
-                            ))}
-                        </div>
+                                    <path d="M32 28 C 22 6, 4 6, 6 24 C 8 34, 18 35, 29 31 C 16 36, 12 48, 22 50 C 28 51, 31 40, 32 34 Z" fill="#2563EB" stroke="#93C5FD" strokeWidth="1.2" />
+                                    <path d="M32 28 C 42 6, 60 6, 58 24 C 56 34, 46 35, 35 31 C 48 36, 52 48, 42 50 C 36 51, 33 40, 32 34 Z" fill="#1D4ED8" stroke="#93C5FD" strokeWidth="1.2" />
+                                    <ellipse cx="32" cy="30" rx="2.2" ry="12" fill="#0F172A" />
+                                </motion.svg>
+                            </motion.div>
+                        ))}
                     </div>
 
                     <div style={{ position: "relative", zIndex: 4, maxWidth: 880 }}>

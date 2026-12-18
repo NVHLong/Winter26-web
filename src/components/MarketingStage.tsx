@@ -161,7 +161,7 @@ export default function MarketingStage(props: Props) {
                                 background: "linear-gradient(90deg, rgba(14,22,30,0.84) 0%, rgba(14,22,30,0.44) 48%, rgba(14,22,30,0.08) 100%)",
                             }}
                         />
-                        {/* [FX-MARKETING-STARS] Ambient twilight stars & lake shimmer */}
+                        {/* [FX-MARKETING-STARS] Ambient twilight stars + shimmering lake water reflections */}
                         <div data-fx-tag="[FX-MARKETING-STARS]" style={{ position: "absolute", inset: 0, pointerEvents: "none" }}>
                             {[
                                 { x: "18%", y: "14%", s: 3, d: 0 },
@@ -187,32 +187,71 @@ export default function MarketingStage(props: Props) {
                                     }}
                                 />
                             ))}
+                            {/* Sunset lake water specular ripples [FX-MARKETING-LAKE-SHIMMER] */}
+                            {[
+                                { x: "24%", y: "74%", w: 68, d: 0.0 },
+                                { x: "33%", y: "79%", w: 94, d: 0.9 },
+                                { x: "18%", y: "83%", w: 54, d: 1.6 },
+                                { x: "38%", y: "86%", w: 76, d: 0.5 },
+                                { x: "28%", y: "91%", w: 86, d: 1.3 },
+                            ].map((rp, i) => (
+                                <motion.span
+                                    key={"rp" + i}
+                                    animate={animateOn ? { opacity: [0.08, 0.46, 0.08], scaleX: [0.85, 1.2, 0.85] } : { opacity: 0.14 }}
+                                    transition={{ duration: 3.8 + i * 0.6, delay: rp.d, repeat: Infinity, ease: "easeInOut" }}
+                                    style={{
+                                        position: "absolute",
+                                        left: rp.x,
+                                        top: rp.y,
+                                        width: rp.w,
+                                        height: 2,
+                                        borderRadius: 99,
+                                        background: "linear-gradient(90deg, rgba(255,226,156,0) 0%, rgba(255,226,156,0.72) 50%, rgba(255,226,156,0) 100%)",
+                                    }}
+                                />
+                            ))}
                         </div>
                     </div>
 
-                    {/* [IMG-MARKETING-BILLBOARD] + [FX-MARKETING-BILLBOARD] 2.5D MVSE Billboard parallax layer */}
+                    {/* Layer 3 (SUBJECT): Separated 2.5D MVSE Billboard on clean AI Tuscan landscape [IMG-MARKETING-BILLBOARD][FX-MARKETING-BILLBOARD-MOTION] */}
                     {!isCompact && (
                         <div
                             ref={billRef}
-                            data-fx-tag="[FX-MARKETING-SPOTLIGHT]"
+                            data-img-tag="[IMG-MARKETING-BILLBOARD]"
+                            data-fx-tag="[FX-MARKETING-BILLBOARD-MOTION]"
                             style={{
                                 position: "absolute",
-                                right: "4%",
-                                top: "4%",
-                                width: "44%",
-                                height: "42%",
-                                zIndex: 2,
+                                right: "4.5%",
+                                top: "4.5%",
+                                height: "64%",
+                                zIndex: 3,
                                 pointerEvents: "none",
+                                transition: "transform 220ms ease-out",
                             }}
                         >
-                            {/* Subtle twilight floodlight shimmer over the MVSE billboard */}
+                            <motion.img
+                                src="./marketing-billboard-fg.webp"
+                                alt="Isolated 2.5D MVSE highway billboard with airborne skater"
+                                decoding="async"
+                                animate={animateOn ? { y: [0, -4, 0], rotate: [-0.35, 0.35, -0.35] } : { y: 0, rotate: 0 }}
+                                transition={{ duration: 7.2, repeat: Infinity, ease: "easeInOut" }}
+                                style={{
+                                    height: "100%",
+                                    width: "auto",
+                                    display: "block",
+                                    transformOrigin: "52% 95%",
+                                    filter: "drop-shadow(0 18px 28px rgba(10,16,24,0.52))",
+                                }}
+                            />
+                            {/* Warm twilight floodlight shimmer grazing the MVSE billboard */}
                             <motion.div
-                                animate={animateOn ? { opacity: [0.14, 0.34, 0.14], scale: [0.98, 1.04, 0.98] } : { opacity: 0.18 }}
+                                data-fx-tag="[FX-MARKETING-SPOTLIGHT]"
+                                animate={animateOn ? { opacity: [0.14, 0.36, 0.14], scale: [0.97, 1.05, 0.97] } : { opacity: 0.18 }}
                                 transition={{ duration: 6.4, repeat: Infinity, ease: "easeInOut" }}
                                 style={{
-                                    width: "100%",
-                                    height: "100%",
-                                    background: "radial-gradient(ellipse at 55% 45%, rgba(255,222,130,0.32) 0%, rgba(255,195,110,0.06) 54%, rgba(255,195,110,0) 76%)",
+                                    position: "absolute",
+                                    inset: "0 0 38% 0",
+                                    background: "radial-gradient(ellipse at 52% 48%, rgba(255,222,130,0.34) 0%, rgba(255,195,110,0.08) 54%, rgba(255,195,110,0) 76%)",
                                     mixBlendMode: "screen",
                                 }}
                             />
@@ -363,7 +402,7 @@ export default function MarketingStage(props: Props) {
 }
 
 MarketingStage.defaultProps = {
-    marketingImage: "https://framerusercontent.com/images/xpIoUhYqKvXibNO5F0SQv8ABN0.jpg",
+    marketingImage: "./marketing-landscape-clean-bg.webp",
     oilSilkTexture: "https://framerusercontent.com/images/CFvgVHEoCt7pzQdm0soRkMGYDw.jpg",
     chapterTitle: "Marketing",
     leadText: "Turn every storefront moment into high-converting discovery across channels and partner brands.",

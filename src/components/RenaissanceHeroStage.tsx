@@ -1129,9 +1129,105 @@ export default function RenaissanceHeroStage(props: Props) {
                                 pointerEvents: introStage === "reveal" ? "none" : "auto",
                             }}
                         >
-                            <svg viewBox="0 0 800 800" style={{ position: "absolute", width: 640, height: 640, maxWidth: "90vw", opacity: 0.45, pointerEvents: "none" }}>
-                                <motion.circle cx="400" cy="400" r="320" fill="none" stroke="#FFD88A" strokeWidth="0.9" initial={{ pathLength: 0 } as any} animate={{ pathLength: 1 } as any} transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }} />
-                                <motion.line x1="80" y1="400" x2="720" y2="400" stroke="#F7F7EE" strokeOpacity="0.3" strokeWidth="0.7" initial={{ pathLength: 0 } as any} animate={{ pathLength: 1 } as any} transition={{ duration: 0.65 }} />
+                            {/* Golden Ratio Fibonacci Spiral & Nested Phi Grid converging directly into frame center [FX-INTRO-CURTAIN] */}
+                            <svg
+                                viewBox="0 0 1440 900"
+                                preserveAspectRatio="xMidYMid slice"
+                                style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none" }}
+                            >
+                                <defs>
+                                    <radialGradient id="introPhiCenterGlow" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stopColor="#FFF5D6" stopOpacity="0.95" />
+                                        <stop offset="40%" stopColor="#FFD88A" stopOpacity="0.35" />
+                                        <stop offset="100%" stopColor="#FFD88A" stopOpacity="0" />
+                                    </radialGradient>
+                                </defs>
+                                {/* Subtle nested Golden Ratio Rectangles centered around (720, 450) */}
+                                <motion.rect
+                                    x="170" y="110" width="1100" height="680"
+                                    fill="none" stroke="#FFD88A" strokeOpacity="0.22" strokeWidth="0.9"
+                                    initial={{ pathLength: 0 } as any} animate={{ pathLength: 1 } as any}
+                                    transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+                                />
+                                <motion.line
+                                    x1="850" y1="110" x2="850" y2="790"
+                                    stroke="#FFD88A" strokeOpacity="0.22" strokeWidth="0.8"
+                                    initial={{ pathLength: 0 } as any} animate={{ pathLength: 1 } as any}
+                                    transition={{ duration: 0.6, delay: 0.1 }}
+                                />
+                                <motion.line
+                                    x1="170" y1="530" x2="850" y2="530"
+                                    stroke="#FFD88A" strokeOpacity="0.22" strokeWidth="0.8"
+                                    initial={{ pathLength: 0 } as any} animate={{ pathLength: 1 } as any}
+                                    transition={{ duration: 0.55, delay: 0.16 }}
+                                />
+                                <motion.line
+                                    x1="590" y1="110" x2="590" y2="530"
+                                    stroke="#FFD88A" strokeOpacity="0.24" strokeWidth="0.8"
+                                    initial={{ pathLength: 0 } as any} animate={{ pathLength: 1 } as any}
+                                    transition={{ duration: 0.5, delay: 0.22 }}
+                                />
+                                <motion.line
+                                    x1="590" y1="369" x2="850" y2="369"
+                                    stroke="#FFD88A" strokeOpacity="0.26" strokeWidth="0.8"
+                                    initial={{ pathLength: 0 } as any} animate={{ pathLength: 1 } as any}
+                                    transition={{ duration: 0.45, delay: 0.28 }}
+                                />
+                                <motion.line
+                                    x1="751" y1="369" x2="751" y2="530"
+                                    stroke="#FFD88A" strokeOpacity="0.28" strokeWidth="0.8"
+                                    initial={{ pathLength: 0 } as any} animate={{ pathLength: 1 } as any}
+                                    transition={{ duration: 0.4, delay: 0.32 }}
+                                />
+
+                                {/* Axis guidelines converging directly into center (720, 450) */}
+                                <motion.line
+                                    x1="0" y1="450" x2="1440" y2="450"
+                                    stroke="#F7F7EE" strokeOpacity="0.16" strokeWidth="0.7"
+                                    initial={{ pathLength: 0 } as any} animate={{ pathLength: 1 } as any}
+                                    transition={{ duration: 0.65 }}
+                                />
+                                <motion.line
+                                    x1="720" y1="0" x2="720" y2="900"
+                                    stroke="#F7F7EE" strokeOpacity="0.16" strokeWidth="0.7"
+                                    initial={{ pathLength: 0 } as any} animate={{ pathLength: 1 } as any}
+                                    transition={{ duration: 0.65, delay: 0.05 }}
+                                />
+
+                                {/* Primary Golden Ratio Spiral (Phi = 1.618) sweeping inward right into exact frame center (720, 450)! */}
+                                <motion.path
+                                    d="M 170 790 A 680 680 0 0 1 850 110 A 420 420 0 0 1 1270 530 A 260 260 0 0 1 1010 790 A 160 160 0 0 1 850 630 A 99 99 0 0 1 949 531 A 61 61 0 0 1 888 470 Q 800 450 720 450"
+                                    fill="none"
+                                    stroke="#FFD88A"
+                                    strokeOpacity="0.82"
+                                    strokeWidth="1.5"
+                                    strokeLinecap="round"
+                                    initial={{ pathLength: 0 } as any}
+                                    animate={{ pathLength: 1 } as any}
+                                    transition={{ duration: 0.92, ease: [0.22, 1, 0.36, 1] }}
+                                />
+                                {/* Counter-mirrored Golden Spiral converging from top-right directly into exact frame center (720, 450) */}
+                                <motion.path
+                                    d="M 1270 110 A 680 680 0 0 1 590 790 A 420 420 0 0 1 170 370 A 260 260 0 0 1 430 110 A 160 160 0 0 1 590 270 A 99 99 0 0 1 491 369 A 61 61 0 0 1 552 430 Q 640 450 720 450"
+                                    fill="none"
+                                    stroke="#F7F7EE"
+                                    strokeOpacity="0.46"
+                                    strokeWidth="1.05"
+                                    strokeLinecap="round"
+                                    initial={{ pathLength: 0 } as any}
+                                    animate={{ pathLength: 1 } as any}
+                                    transition={{ duration: 0.95, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+                                />
+                                {/* Luminous focus spark right where both Golden Spirals meet at frame center (720, 450) */}
+                                <motion.circle
+                                    cx="720"
+                                    cy="450"
+                                    r="28"
+                                    fill="url(#introPhiCenterGlow)"
+                                    initial={{ opacity: 0, scale: 0.3 }}
+                                    animate={{ opacity: [0, 0.95, 0.45], scale: [0.3, 1.25, 0.9] }}
+                                    transition={{ duration: 0.9, delay: 0.48, ease: "easeOut" }}
+                                />
                             </svg>
                             <div style={{ position: "relative", width: frameW, height: frameH, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: 28 }}>
                                 <svg width={frameW} height={frameH} viewBox={`0 0 ${frameW} ${frameH}`} fill="none" style={{ position: "absolute", inset: 0 }}>

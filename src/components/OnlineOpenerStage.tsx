@@ -120,9 +120,8 @@ export default function OnlineOpenerStage(props: Props) {
                 />
             </div>
 
-            {/* [IMG-ONLINE-FIGURE] + [FX-ONLINE-FIGURE-MOTION] Separate 2.5D Crimson Cloak Figure */}
+            {/* Layer 2 (BEHIND FIGURE): Golden Architectural Wireframe Light-Sweep + Sunlit Cloud Drift */}
             <div
-                ref={figRef}
                 data-fx-tag="[FX-ONLINE-WIREFRAME-GLOW]"
                 style={{
                     position: "absolute",
@@ -132,18 +131,68 @@ export default function OnlineOpenerStage(props: Props) {
                     overflow: "hidden",
                 }}
             >
-                {/* Soft golden shimmer sweeping across the architectural wireframe sky */}
                 <motion.div
-                    animate={animateOn ? { x: ["-18%", "18%", "-18%"], opacity: [0.12, 0.32, 0.12] } : { opacity: 0.16 }}
-                    transition={{ duration: 9.5, repeat: Infinity, ease: "easeInOut" }}
+                    animate={animateOn ? { x: ["-20%", "22%", "-20%"], opacity: [0.14, 0.36, 0.14] } : { opacity: 0.18 }}
+                    transition={{ duration: 9.2, repeat: Infinity, ease: "easeInOut" }}
                     style={{
                         position: "absolute",
-                        top: "6%",
-                        right: "6%",
-                        width: "52%",
-                        height: "46%",
-                        background: "radial-gradient(ellipse at 50% 45%, rgba(255,226,154,0.34) 0%, rgba(255,210,120,0.08) 52%, rgba(255,210,120,0) 76%)",
+                        top: "4%",
+                        right: "4%",
+                        width: "54%",
+                        height: "48%",
+                        background: "radial-gradient(ellipse at 50% 45%, rgba(255,226,154,0.38) 0%, rgba(255,210,120,0.10) 52%, rgba(255,210,120,0) 76%)",
                         mixBlendMode: "screen",
+                    }}
+                />
+                <motion.div
+                    animate={animateOn ? { x: ["-8%", "10%", "-8%"], opacity: [0.1, 0.24, 0.1] } : { opacity: 0.12 }}
+                    transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+                    style={{
+                        position: "absolute",
+                        bottom: "24%",
+                        left: "6%",
+                        width: "46%",
+                        height: "32%",
+                        background: "radial-gradient(ellipse at 50% 50%, rgba(255,244,218,0.28) 0%, rgba(255,244,218,0) 74%)",
+                        mixBlendMode: "screen",
+                    }}
+                />
+            </div>
+
+            {/* Layer 3 (SUBJECT): Separated 2.5D Crimson-Cloaked Figure [IMG-ONLINE-FIGURE][FX-ONLINE-FIGURE-MOTION] */}
+            <div
+                ref={figRef}
+                data-img-tag="[IMG-ONLINE-FIGURE]"
+                data-fx-tag="[FX-ONLINE-FIGURE-MOTION]"
+                style={{
+                    position: "absolute",
+                    right: isCompact ? "-6%" : "4.5%",
+                    bottom: "-1%",
+                    height: isCompact ? "68%" : "86%",
+                    zIndex: 3,
+                    pointerEvents: "none",
+                    transition: "transform 220ms ease-out",
+                    display: "flex",
+                    alignItems: "flex-end",
+                    justifyContent: "flex-end",
+                }}
+            >
+                <motion.img
+                    src="./online-figure-fg.webp"
+                    alt="Isolated Renaissance figure in flowing crimson velvet cloak"
+                    decoding="async"
+                    animate={
+                        animateOn
+                            ? { scaleY: [1, 1.018, 1], y: [0, -4, 0], rotate: [-0.45, 0.65, -0.45] }
+                            : { scaleY: 1, y: 0, rotate: 0 }
+                    }
+                    transition={{ duration: 6.4, repeat: Infinity, ease: "easeInOut" }}
+                    style={{
+                        height: "100%",
+                        width: "auto",
+                        display: "block",
+                        transformOrigin: "50% 94%",
+                        filter: "drop-shadow(-10px 18px 26px rgba(10,18,28,0.52))",
                     }}
                 />
             </div>
@@ -222,7 +271,7 @@ export default function OnlineOpenerStage(props: Props) {
 }
 
 OnlineOpenerStage.defaultProps = {
-    onlineImage: "https://framerusercontent.com/images/ZrnwZc91OWLVUfvdP5EBZlwSTdo.jpg",
+    onlineImage: "./online-sky-clean-bg.webp",
     chapterTitle: "Online",
     leadText: "Design, test, and time every storefront launch with precision before the world sees it.",
     imageTagOnline: "[IMG-ONLINE-BG]",

@@ -54,6 +54,7 @@ export default function ShippingStage(props: Props) {
     const openerRef = useRef<HTMLDivElement>(null)
     const pinRef = useRef<HTMLDivElement>(null)
     const bgRef = useRef<HTMLDivElement>(null)
+    const keyFxRef = useRef<HTMLDivElement>(null)
     const inView = useInViewport(rootRef, "260px")
     const [pkgIdx, setPkgIdx] = useState(0)
     const [isCompact, setIsCompact] = useState(false)
@@ -102,6 +103,7 @@ export default function ShippingStage(props: Props) {
                     const mx = (e.clientX - r.left) / r.width - 0.5
                     const my = (e.clientY - r.top) / r.height - 0.5
                     bgRef.current.style.transform = "translate3d(" + (-mx * 14).toFixed(1) + "px," + (-my * 8).toFixed(1) + "px,0)"
+                    if (keyFxRef.current) keyFxRef.current.style.transform = "translate3d(" + (mx * 20).toFixed(1) + "px," + (my * 12).toFixed(1) + "px,0)"
                 }}
                 style={{ position: "relative", zIndex: 1, overflow: "visible" }}
             >
@@ -134,23 +136,69 @@ export default function ShippingStage(props: Props) {
                         />
                     </div>
 
-                    {/* Breathing Golden Key Aura Pulse */}
-                    <motion.div
+                    {/* [FX-SHIPPING-GOLDEN-RAYS] Slowly rotating golden rays + rising golden motes on parallax foreground */}
+                    <div
+                        ref={keyFxRef}
                         data-fx-tag={effectTagKey}
-                        animate={animateOn ? { opacity: [0.22, 0.58, 0.22], scale: [0.94, 1.12, 0.94] } : undefined}
-                        transition={{ duration: 4.6, repeat: Infinity, ease: "easeInOut" }}
-                        style={{
-                            position: "absolute",
-                            right: isCompact ? "10%" : "19%",
-                            top: "14%",
-                            width: 240,
-                            height: 240,
-                            borderRadius: "50%",
-                            background: "radial-gradient(circle, rgba(255,218,118,0.42) 0%, rgba(212,175,55,0.12) 48%, rgba(212,175,55,0) 75%)",
-                            pointerEvents: "none",
-                            zIndex: 2,
-                        }}
-                    />
+                        style={{ position: "absolute", inset: 0, pointerEvents: "none", zIndex: 2, overflow: "hidden", transition: "transform 220ms ease-out" }}
+                    >
+                        <motion.div
+                            animate={animateOn ? { rotate: 360, opacity: [0.24, 0.52, 0.24] } : { opacity: 0.28 }}
+                            transition={{ rotate: { duration: 42, repeat: Infinity, ease: "linear" }, opacity: { duration: 5.4, repeat: Infinity, ease: "easeInOut" } }}
+                            style={{
+                                position: "absolute",
+                                right: isCompact ? "4%" : "14%",
+                                top: "4%",
+                                width: 340,
+                                height: 340,
+                                borderRadius: "50%",
+                                background:
+                                    "repeating-conic-gradient(from 0deg, rgba(255,218,118,0.22) 0deg 8deg, rgba(255,218,118,0) 8deg 30deg)",
+                                WebkitMaskImage: "radial-gradient(circle, black 10%, transparent 72%)",
+                                maskImage: "radial-gradient(circle, black 10%, transparent 72%)",
+                                mixBlendMode: "screen",
+                            }}
+                        />
+                        <motion.div
+                            animate={animateOn ? { opacity: [0.26, 0.62, 0.26], scale: [0.94, 1.12, 0.94] } : undefined}
+                            transition={{ duration: 4.6, repeat: Infinity, ease: "easeInOut" }}
+                            style={{
+                                position: "absolute",
+                                right: isCompact ? "10%" : "19%",
+                                top: "14%",
+                                width: 240,
+                                height: 240,
+                                borderRadius: "50%",
+                                background: "radial-gradient(circle, rgba(255,218,118,0.46) 0%, rgba(212,175,55,0.14) 48%, rgba(212,175,55,0) 75%)",
+                                mixBlendMode: "screen",
+                            }}
+                        />
+                        {[
+                            { r: "22%", t: "46%", s: 3.0, d: 4.8, del: 0 },
+                            { r: "26%", t: "38%", s: 2.2, d: 5.6, del: 0.8 },
+                            { r: "18%", t: "42%", s: 2.6, d: 5.1, del: 1.5 },
+                            { r: "24%", t: "52%", s: 3.4, d: 6.2, del: 0.4 },
+                            { r: "29%", t: "48%", s: 2.0, d: 4.9, del: 2.1 },
+                            { r: "20%", t: "30%", s: 2.4, d: 5.4, del: 1.1 },
+                            { r: "25%", t: "24%", s: 2.8, d: 5.8, del: 1.9 },
+                        ].map((m, idx) => (
+                            <motion.span
+                                key={idx}
+                                animate={animateOn ? { y: [0, -48, -82], opacity: [0, 0.92, 0], scale: [0.7, 1.25, 0.6] } : { opacity: 0.25 }}
+                                transition={{ duration: m.d, delay: m.del, repeat: Infinity, ease: "easeOut" }}
+                                style={{
+                                    position: "absolute",
+                                    right: m.r,
+                                    top: m.t,
+                                    width: m.s,
+                                    height: m.s,
+                                    borderRadius: "50%",
+                                    backgroundColor: "#FFE89E",
+                                    boxShadow: "0 0 8px rgba(255,216,110,0.85)",
+                                }}
+                            />
+                        ))}
+                    </div>
 
                     <div style={{ position: "relative", zIndex: 4, maxWidth: 640 }}>
                         <h2 style={{ margin: 0, fontSize: isCompact ? 62 : "clamp(74px, 9.5vw, 152px)", fontWeight: 700, lineHeight: 0.9, letterSpacing: "-0.03em", color: "#F7F7EE" }}>

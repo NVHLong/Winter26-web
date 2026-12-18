@@ -136,33 +136,73 @@ export default function B2BStage(props: Props) {
                         />
                     </div>
 
-                    {/* [IMG-B2B-DUO] + [FX-B2B-DUO-MOTION] Separate 2.5D Profile Duo sharing glowing silver laptop */}
+                    {/* [FX-B2B-MOONBEAMS] Slanted courtyard moonbeams + silver-blue laptop glow + moonlit dust on foreground parallax */}
                     <div
                         ref={duoRef}
                         data-fx-tag="[FX-B2B-SCREEN-GLOW]"
                         style={{
                             position: "absolute",
                             inset: 0,
-                            zIndex: 2,
+                            zIndex: 3,
                             pointerEvents: "none",
                             overflow: "hidden",
+                            transition: "transform 220ms ease-out",
                         }}
                     >
-                        {/* Soft breathing silver-blue laptop screen illumination between the two youths */}
+                        {/* Diagonal moonbeam slicing across the marble colonnade */}
                         <motion.div
-                            animate={animateOn ? { opacity: [0.16, 0.42, 0.16], scale: [0.95, 1.08, 0.95] } : { opacity: 0.22 }}
-                            transition={{ duration: 5.2, repeat: Infinity, ease: "easeInOut" }}
+                            animate={animateOn ? { opacity: [0.12, 0.28, 0.12], x: [-8, 12, -8] } : { opacity: 0.14 }}
+                            transition={{ duration: 9.6, repeat: Infinity, ease: "easeInOut" }}
+                            style={{
+                                position: "absolute",
+                                right: "14%",
+                                top: "-10%",
+                                width: "36%",
+                                height: "120%",
+                                background: "linear-gradient(125deg, rgba(196,226,255,0) 18%, rgba(196,226,255,0.22) 50%, rgba(196,226,255,0) 82%)",
+                                mixBlendMode: "screen",
+                            }}
+                        />
+                        {/* Flickering silver-blue laptop screen illumination between the two youths */}
+                        <motion.div
+                            animate={animateOn ? { opacity: [0.18, 0.48, 0.24, 0.52, 0.18], scale: [0.95, 1.08, 0.98, 1.1, 0.95] } : { opacity: 0.22 }}
+                            transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
                             style={{
                                 position: "absolute",
                                 right: isCompact ? "24%" : "26%",
                                 bottom: isCompact ? "18%" : "22%",
-                                width: 260,
-                                height: 220,
+                                width: 280,
+                                height: 230,
                                 borderRadius: "50%",
-                                background: "radial-gradient(circle, rgba(196,228,255,0.42) 0%, rgba(154,200,255,0.14) 50%, rgba(154,200,255,0) 76%)",
+                                background: "radial-gradient(circle, rgba(196,228,255,0.46) 0%, rgba(154,200,255,0.16) 50%, rgba(154,200,255,0) 76%)",
                                 mixBlendMode: "screen",
                             }}
                         />
+                        {/* Fine moonlit dust motes floating in the courtyard */}
+                        {[
+                            { x: "54%", y: "26%", s: 2.2, d: 7.0, del: 0 },
+                            { x: "64%", y: "40%", s: 2.8, d: 8.2, del: 0.9 },
+                            { x: "72%", y: "22%", s: 2.0, d: 6.5, del: 1.7 },
+                            { x: "81%", y: "52%", s: 2.6, d: 7.6, del: 0.5 },
+                            { x: "68%", y: "66%", s: 2.4, d: 6.9, del: 1.3 },
+                            { x: "88%", y: "34%", s: 2.0, d: 7.4, del: 2.1 },
+                        ].map((m, idx) => (
+                            <motion.span
+                                key={"bm" + idx}
+                                animate={animateOn ? { y: [0, -24, -36, 0], x: [0, 10, -6, 0], opacity: [0.1, 0.82, 0.1] } : { opacity: 0.2 }}
+                                transition={{ duration: m.d, delay: m.del, repeat: Infinity, ease: "easeInOut" }}
+                                style={{
+                                    position: "absolute",
+                                    left: m.x,
+                                    top: m.y,
+                                    width: m.s,
+                                    height: m.s,
+                                    borderRadius: "50%",
+                                    backgroundColor: "#DCEEFF",
+                                    boxShadow: "0 0 8px rgba(186, 224, 255, 0.8)",
+                                }}
+                            />
+                        ))}
                     </div>
 
                     <div style={{ position: "relative", zIndex: 4, maxWidth: 860 }}>
