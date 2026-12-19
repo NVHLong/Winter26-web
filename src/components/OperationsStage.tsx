@@ -168,49 +168,71 @@ export default function OperationsStage(props: Props) {
                             {/* Layer 2: Clean concentric non-overlapping inner gimbal rings + painted central orb */}
                             <g clipPath="url(#ops-inner-cavity)">
                                 {/* Ring 1 (Outer inner gimbal, r=198 — 24px clean clearance inside stationary outer ring) */}
-                                <motion.g
-                                    animate={animateOn ? { rotate: 360 } : undefined}
-                                    transition={{ duration: 68, repeat: Infinity, ease: "linear" }}
-                                    style={{ transformOrigin: "992px 354px" }}
-                                >
+                                <g>
+                                    {animateOn && (
+                                        <animateTransform
+                                            attributeName="transform"
+                                            type="rotate"
+                                            from="0 992 354"
+                                            to="360 992 354"
+                                            dur="26s"
+                                            repeatCount="indefinite"
+                                        />
+                                    )}
                                     <circle cx="992" cy="354" r="198" fill="none" stroke="#241708" strokeWidth="14" strokeOpacity="0.72" />
                                     <circle cx="992" cy="354" r="198" fill="none" stroke="url(#ops-brass-body)" strokeWidth="11" />
                                     <circle cx="992" cy="354" r="201" fill="none" stroke="url(#ops-brass-hi)" strokeWidth="1.2" />
                                     {/* Engraved degree ticks */}
-                                    <circle cx="992" cy="354" r="198" fill="none" stroke="#2A1C0A" strokeWidth="6" strokeDasharray="1.4 12.4" strokeOpacity="0.55" />
-                                    {/* Two opposite brass pivot studs */}
-                                    <circle cx="992" cy="156" r="4.2" fill="#D8B160" stroke="#2B1C09" strokeWidth="1.2" />
-                                    <circle cx="992" cy="552" r="4.2" fill="#8A6429" stroke="#2B1C09" strokeWidth="1.2" />
-                                </motion.g>
+                                    <circle cx="992" cy="354" r="198" fill="none" stroke="#2A1C0A" strokeWidth="6" strokeDasharray="1.8 12" strokeOpacity="0.62" />
+                                    {/* Two opposite brass pivot studs + golden index markers */}
+                                    <circle cx="992" cy="156" r="5.5" fill="#F2CF7B" stroke="#2B1C09" strokeWidth="1.4" />
+                                    <circle cx="992" cy="552" r="5.5" fill="#C49645" stroke="#2B1C09" strokeWidth="1.4" />
+                                    <circle cx="794" cy="354" r="3.4" fill="#E8C26E" stroke="#2B1C09" strokeWidth="1" />
+                                    <circle cx="1190" cy="354" r="3.4" fill="#9E7330" stroke="#2B1C09" strokeWidth="1" />
+                                </g>
 
                                 {/* Ring 2 (Middle elliptical gimbal, rx=162 ry=132 — guaranteed non-overlapping with Ring 1 & Ring 3) */}
-                                <motion.g
-                                    animate={animateOn ? { rotate: -360 } : undefined}
-                                    transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
-                                    style={{ transformOrigin: "992px 354px" }}
-                                >
+                                <g>
+                                    {animateOn && (
+                                        <animateTransform
+                                            attributeName="transform"
+                                            type="rotate"
+                                            from="360 992 354"
+                                            to="0 992 354"
+                                            dur="18s"
+                                            repeatCount="indefinite"
+                                        />
+                                    )}
                                     <ellipse cx="992" cy="354" rx="162" ry="132" fill="none" stroke="#241708" strokeWidth="12" strokeOpacity="0.7" />
                                     <ellipse cx="992" cy="354" rx="162" ry="132" fill="none" stroke="url(#ops-brass-body)" strokeWidth="9.5" />
                                     <ellipse cx="992" cy="354" rx="164" ry="134" fill="none" stroke="url(#ops-brass-hi)" strokeWidth="1" />
-                                    <ellipse cx="992" cy="354" rx="162" ry="132" fill="none" stroke="#2A1C0A" strokeWidth="5" strokeDasharray="1.2 10.5" strokeOpacity="0.52" />
-                                    {/* Delicate hairline celestial meridian wire */}
-                                    <ellipse cx="992" cy="354" rx="146" ry="118" fill="none" stroke="#E8C97E" strokeWidth="0.75" strokeOpacity="0.34" />
-                                </motion.g>
+                                    <ellipse cx="992" cy="354" rx="162" ry="132" fill="none" stroke="#2A1C0A" strokeWidth="5" strokeDasharray="1.5 10" strokeOpacity="0.58" />
+                                    {/* Delicate hairline celestial meridian wire + brass orbital node */}
+                                    <ellipse cx="992" cy="354" rx="146" ry="118" fill="none" stroke="#E8C97E" strokeWidth="0.85" strokeOpacity="0.38" />
+                                    <circle cx="1154" cy="354" r="4.5" fill="#F2CF7B" stroke="#2B1C09" strokeWidth="1.2" />
+                                    <circle cx="830" cy="354" r="4.5" fill="#B68A41" stroke="#2B1C09" strokeWidth="1.2" />
+                                </g>
 
                                 {/* Ring 3 (Innermost clockwork ring, r=86 + 4 slender brass spokes holding the central orb) */}
-                                <motion.g
-                                    animate={animateOn ? { rotate: 360 } : undefined}
-                                    transition={{ duration: 34, repeat: Infinity, ease: "linear" }}
-                                    style={{ transformOrigin: "992px 354px" }}
-                                >
+                                <g>
+                                    {animateOn && (
+                                        <animateTransform
+                                            attributeName="transform"
+                                            type="rotate"
+                                            from="0 992 354"
+                                            to="360 992 354"
+                                            dur="14s"
+                                            repeatCount="indefinite"
+                                        />
+                                    )}
                                     {/* 4 slender radial brass spokes connecting Ring 3 to the central orb */}
-                                    <line x1="992" y1="270" x2="992" y2="438" stroke="url(#ops-brass-body)" strokeWidth="2.4" strokeOpacity="0.88" />
-                                    <line x1="908" y1="354" x2="1076" y2="354" stroke="url(#ops-brass-body)" strokeWidth="2.4" strokeOpacity="0.88" />
+                                    <line x1="992" y1="270" x2="992" y2="438" stroke="url(#ops-brass-body)" strokeWidth="2.8" strokeOpacity="0.92" />
+                                    <line x1="908" y1="354" x2="1076" y2="354" stroke="url(#ops-brass-body)" strokeWidth="2.8" strokeOpacity="0.92" />
                                     <circle cx="992" cy="354" r="86" fill="none" stroke="#241708" strokeWidth="10" strokeOpacity="0.72" />
                                     <circle cx="992" cy="354" r="86" fill="none" stroke="url(#ops-brass-body)" strokeWidth="7.8" />
                                     <circle cx="992" cy="354" r="88" fill="none" stroke="url(#ops-brass-hi)" strokeWidth="0.9" />
-                                    <circle cx="992" cy="354" r="86" fill="none" stroke="#2A1C0A" strokeWidth="4" strokeDasharray="1.2 8.2" strokeOpacity="0.52" />
-                                </motion.g>
+                                    <circle cx="992" cy="354" r="86" fill="none" stroke="#2A1C0A" strokeWidth="4" strokeDasharray="1.4 8" strokeOpacity="0.58" />
+                                </g>
 
                                 {/* Real oil-painted central antique brass orb cropped 1:1 from original painting */}
                                 <image href="./ops-center-orb.webp" x="942" y="304" width="100" height="100" />
