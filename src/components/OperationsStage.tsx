@@ -133,12 +133,37 @@ export default function OperationsStage(props: Props) {
                         ref={bgRef}
                         style={{ position: "absolute", inset: "-3%", transition: "transform 220ms ease-out" }}
                     >
-                        <img decoding="async"
-                            src={cosmosImage}
-                            alt="Deep obsidian starry cosmos with antique brass armillary sphere"
+                        {/* 3-Layer Pixel-Locked Armillary Stage:
+                            1) Stationary outer meridian ring, back horizon arc, brass pedestal & stone balustrade
+                            2) Gently rotating unbroken inner brass rings & central orb clipped strictly inside r=228
+                            3) Stationary front horizon equatorial band passing IN FRONT of the rotating inner rings */}
+                        <svg
+                            viewBox="0 0 1344 756"
+                            preserveAspectRatio="xMaxYMid slice"
                             data-img-tag={imageTagOps}
-                            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "75% 48%", display: "block" }}
-                        />
+                            aria-label="Deep obsidian starry cosmos with antique brass armillary sphere"
+                            style={{ width: "100%", height: "100%", display: "block" }}
+                        >
+                            <defs>
+                                <clipPath id="ops-inner-cavity">
+                                    <circle cx="992" cy="354" r="228" />
+                                </clipPath>
+                            </defs>
+                            {/* Layer 1: Stationary outer brass shell, pedestal, balustrade & starry sky */}
+                            <image href="./ops-frame-only-bg.webp" x="0" y="0" width="1344" height="756" />
+                            {/* Layer 2: Smoothly rotating inner brass rings & central orb */}
+                            <g clipPath="url(#ops-inner-cavity)">
+                                <motion.g
+                                    animate={animateOn ? { rotate: 360 } : undefined}
+                                    transition={{ duration: 54, repeat: Infinity, ease: "linear" }}
+                                    style={{ transformOrigin: "992px 354px" }}
+                                >
+                                    <image href="./ops-inner-core.webp" x="736" y="98" width="512" height="512" />
+                                </motion.g>
+                            </g>
+                            {/* Layer 3: Stationary front equatorial brass band overlapping the rotating inner core */}
+                            <image href="./ops-horizon-front.webp" x="0" y="0" width="1344" height="756" />
+                        </svg>
                         <div
                             style={{
                                 position: "absolute",
@@ -148,7 +173,7 @@ export default function OperationsStage(props: Props) {
                         />
                     </div>
 
-                    {/* [FX-OPS-ORBITAL-RINGS] 2.5D Concentric Golden Celestial Orbits + Twinkling Stars over intact brass sphere */}
+                    {/* [FX-OPS-ORBITAL-RINGS] Warm antique brass ambient aura + twinkling stars on parallax plane */}
                     <div
                         ref={sphereRef}
                         data-fx-tag="[FX-OPS-ORBITAL-RINGS]"
@@ -163,7 +188,7 @@ export default function OperationsStage(props: Props) {
                     >
                         {/* Warm antique brass ambient glow */}
                         <motion.div
-                            animate={animateOn ? { opacity: [0.16, 0.36, 0.16], scale: [0.96, 1.05, 0.96] } : { opacity: 0.2 }}
+                            animate={animateOn ? { opacity: [0.14, 0.30, 0.14], scale: [0.96, 1.04, 0.96] } : { opacity: 0.18 }}
                             transition={{ duration: 6.8, repeat: Infinity, ease: "easeInOut" }}
                             style={{
                                 position: "absolute",
@@ -172,48 +197,10 @@ export default function OperationsStage(props: Props) {
                                 width: isCompact ? 320 : 480,
                                 height: isCompact ? 320 : 480,
                                 borderRadius: "50%",
-                                background: "radial-gradient(circle, rgba(246,198,104,0.34) 0%, rgba(214,158,64,0.10) 48%, rgba(214,158,64,0) 74%)",
+                                background: "radial-gradient(circle, rgba(246,198,104,0.28) 0%, rgba(214,158,64,0.08) 48%, rgba(214,158,64,0) 74%)",
                                 mixBlendMode: "screen",
                             }}
                         />
-
-                        {/* 3 Concentric Golden Celestial Rings rotating smoothly at independent speeds */}
-                        <svg
-                            viewBox="0 0 560 560"
-                            style={{
-                                position: "absolute",
-                                right: isCompact ? "-6%" : "3%",
-                                top: isCompact ? "8%" : "3%",
-                                width: isCompact ? 340 : 520,
-                                height: isCompact ? 340 : 520,
-                                opacity: 0.65,
-                            }}
-                        >
-                            <motion.g
-                                animate={animateOn ? { rotate: 360 } : undefined}
-                                transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
-                                style={{ transformOrigin: "280px 280px" }}
-                            >
-                                <circle cx="280" cy="280" r="248" fill="none" stroke="#F6D07C" strokeWidth="0.9" strokeDasharray="6 10" strokeOpacity="0.55" />
-                                <circle cx="280" cy="32" r="3.5" fill="#FFF2C6" />
-                            </motion.g>
-                            <motion.g
-                                animate={animateOn ? { rotate: -360 } : undefined}
-                                transition={{ duration: 34, repeat: Infinity, ease: "linear" }}
-                                style={{ transformOrigin: "280px 280px" }}
-                            >
-                                <ellipse cx="280" cy="280" rx="224" ry="96" fill="none" stroke="#EAB85E" strokeWidth="1" strokeOpacity="0.6" />
-                                <circle cx="504" cy="280" r="3" fill="#FFD88A" />
-                            </motion.g>
-                            <motion.g
-                                animate={animateOn ? { rotate: 360 } : undefined}
-                                transition={{ duration: 26, repeat: Infinity, ease: "linear" }}
-                                style={{ transformOrigin: "280px 280px" }}
-                            >
-                                <ellipse cx="280" cy="280" rx="184" ry="184" fill="none" stroke="#F7F7EE" strokeWidth="0.7" strokeDasharray="2 14" strokeOpacity="0.45" />
-                                <circle cx="96" cy="280" r="2.6" fill="#FFFFFF" />
-                            </motion.g>
-                        </svg>
 
                         {/* Twinkling starfield dots */}
                         {[
