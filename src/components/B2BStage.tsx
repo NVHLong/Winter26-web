@@ -136,20 +136,8 @@ export default function B2BStage(props: Props) {
                         />
                     </div>
 
-                    {/* [FX-B2B-MOONBEAMS] Slanted courtyard moonbeams + silver-blue laptop glow + moonlit dust on foreground parallax */}
-                    <div
-                        ref={duoRef}
-                        data-fx-tag="[FX-B2B-SCREEN-GLOW]"
-                        style={{
-                            position: "absolute",
-                            inset: 0,
-                            zIndex: 3,
-                            pointerEvents: "none",
-                            overflow: "hidden",
-                            transition: "transform 220ms ease-out",
-                        }}
-                    >
-                        {/* Diagonal moonbeam slicing across the marble colonnade */}
+                    {/* Layer 2 (BEHIND DUO): Diagonal moonbeam slicing across the marble colonnade */}
+                    <div style={{ position: "absolute", inset: 0, zIndex: 2, pointerEvents: "none", overflow: "hidden" }}>
                         <motion.div
                             animate={animateOn ? { opacity: [0.12, 0.28, 0.12], x: [-8, 12, -8] } : { opacity: 0.14 }}
                             transition={{ duration: 9.6, repeat: Infinity, ease: "easeInOut" }}
@@ -163,13 +151,59 @@ export default function B2BStage(props: Props) {
                                 mixBlendMode: "screen",
                             }}
                         />
-                        {/* Flickering silver-blue laptop screen illumination between the two youths */}
+                    </div>
+
+                    {/* Layer 3 (SUBJECT): Separated 2.5D Renaissance B2B Duo sharing silver laptop [IMG-B2B-DUO][FX-B2B-DUO-MOTION] */}
+                    <div
+                        ref={duoRef}
+                        data-img-tag="[IMG-B2B-DUO]"
+                        data-fx-tag="[FX-B2B-DUO-MOTION]"
+                        style={{
+                            position: "absolute",
+                            right: isCompact ? "-8%" : "2.5%",
+                            bottom: "-1%",
+                            height: isCompact ? "64%" : "86%",
+                            zIndex: 3,
+                            pointerEvents: "none",
+                            transition: "transform 220ms ease-out",
+                            display: "flex",
+                            alignItems: "flex-end",
+                            justifyContent: "flex-end",
+                        }}
+                    >
+                        <motion.img
+                            src="./b2b-duo-fg.webp"
+                            alt="Isolated Renaissance B2B duo holding silver laptop in profile"
+                            decoding="async"
+                            animate={animateOn ? { scaleY: [1, 1.015, 1], y: [0, -3, 0] } : { scaleY: 1, y: 0 }}
+                            transition={{ duration: 5.8, repeat: Infinity, ease: "easeInOut" }}
+                            style={{
+                                height: "100%",
+                                width: "auto",
+                                display: "block",
+                                transformOrigin: "50% 95%",
+                                filter: "drop-shadow(0 16px 30px rgba(4,10,16,0.65))",
+                            }}
+                        />
+                    </div>
+
+                    {/* Layer 4 (IN FRONT OF DUO): Silver-blue laptop screen glow + moonlit courtyard dust [FX-B2B-SCREEN-GLOW] */}
+                    <div
+                        data-fx-tag="[FX-B2B-SCREEN-GLOW]"
+                        style={{
+                            position: "absolute",
+                            inset: 0,
+                            zIndex: 3,
+                            pointerEvents: "none",
+                            overflow: "hidden",
+                        }}
+                    >
                         <motion.div
                             animate={animateOn ? { opacity: [0.18, 0.48, 0.24, 0.52, 0.18], scale: [0.95, 1.08, 0.98, 1.1, 0.95] } : { opacity: 0.22 }}
                             transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
                             style={{
                                 position: "absolute",
-                                right: isCompact ? "24%" : "26%",
+                                right: isCompact ? "24%" : "24%",
                                 bottom: isCompact ? "18%" : "22%",
                                 width: 280,
                                 height: 230,
@@ -178,7 +212,6 @@ export default function B2BStage(props: Props) {
                                 mixBlendMode: "screen",
                             }}
                         />
-                        {/* Fine moonlit dust motes floating in the courtyard */}
                         {[
                             { x: "54%", y: "26%", s: 2.2, d: 7.0, del: 0 },
                             { x: "64%", y: "40%", s: 2.8, d: 8.2, del: 0.9 },
@@ -336,7 +369,7 @@ export default function B2BStage(props: Props) {
 }
 
 B2BStage.defaultProps = {
-    b2bImage: "https://framerusercontent.com/images/qzyOFSSzOJ8TJ3mIOQlLrgmXjnM.jpg",
+    b2bImage: "./b2b-courtyard-clean-bg.webp",
     oilSilkTexture: "https://framerusercontent.com/images/CFvgVHEoCt7pzQdm0soRkMGYDw.jpg",
     chapterTitle: "B2B",
     leadText: "Wholesale commerce crafted with the exact polish, speed, and flexibility of your flagship store.",

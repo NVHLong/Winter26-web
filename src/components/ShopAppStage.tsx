@@ -125,51 +125,8 @@ export default function ShopAppStage(props: Props) {
                             }}
                         />
                     </div>
-                    {/* [FX-SHOP-PHONE-GLOW] Pulsing violet Shop phone-screen waves + sunlit Tuscan dust on independent parallax plane */}
-                    <div
-                        ref={charRef}
-                        data-fx-tag="[FX-SHOP-PHONE-GLOW]"
-                        style={{
-                            position: "absolute",
-                            inset: 0,
-                            zIndex: 3,
-                            pointerEvents: "none",
-                            overflow: "hidden",
-                            transition: "transform 220ms ease-out",
-                        }}
-                    >
-                        <motion.div
-                            animate={animateOn ? { opacity: [0.2, 0.48, 0.2], scale: [0.96, 1.08, 0.96] } : { opacity: 0.22 }}
-                            transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
-                            style={{
-                                position: "absolute",
-                                left: isCompact ? "34%" : "43%",
-                                top: isCompact ? "20%" : "21%",
-                                width: 300,
-                                height: 300,
-                                borderRadius: "50%",
-                                background: "radial-gradient(circle, rgba(168,118,255,0.48) 0%, rgba(124,77,255,0.16) 48%, rgba(124,77,255,0) 74%)",
-                                mixBlendMode: "screen",
-                            }}
-                        />
-                        {/* Expanding Shop violet pulse rings radiating from the smartphone */}
-                        {[0, 1.6].map((del, i) => (
-                            <motion.span
-                                key={i}
-                                animate={animateOn ? { scale: [0.4, 1.65], opacity: [0.55, 0] } : { opacity: 0 }}
-                                transition={{ duration: 3.2, delay: del, repeat: Infinity, ease: "easeOut" }}
-                                style={{
-                                    position: "absolute",
-                                    left: isCompact ? "44%" : "49%",
-                                    top: isCompact ? "28%" : "30%",
-                                    width: 110,
-                                    height: 110,
-                                    borderRadius: "50%",
-                                    border: "1.2px solid rgba(196, 152, 255, 0.72)",
-                                }}
-                            />
-                        ))}
-                        {/* Sunlit Tuscan golden pollen motes drifting across the foreground */}
+                    {/* Layer 2 (BEHIND SUBJECT): Sunlit Tuscan golden pollen motes drifting behind youth & horse */}
+                    <div style={{ position: "absolute", inset: 0, zIndex: 2, pointerEvents: "none", overflow: "hidden" }}>
                         {[
                             { x: "56%", y: "24%", s: 2.8, d: 6.2, del: 0 },
                             { x: "68%", y: "18%", s: 2.2, d: 7.4, del: 0.8 },
@@ -191,6 +148,83 @@ export default function ShopAppStage(props: Props) {
                                     borderRadius: "50%",
                                     backgroundColor: "#FFF3D1",
                                     boxShadow: "0 0 8px rgba(255, 226, 152, 0.8)",
+                                }}
+                            />
+                        ))}
+                    </div>
+
+                    {/* Layer 3 (SUBJECT): Separated 2.5D Botticelli Youth in Purple Cap & White Horse [IMG-SHOP-CHAR][FX-SHOP-CHAR-MOTION] */}
+                    <div
+                        ref={charRef}
+                        data-img-tag="[IMG-SHOP-CHAR]"
+                        data-fx-tag="[FX-SHOP-CHAR-MOTION]"
+                        style={{
+                            position: "absolute",
+                            right: isCompact ? "-12%" : "1.5%",
+                            bottom: "-1%",
+                            height: isCompact ? "66%" : "88%",
+                            zIndex: 3,
+                            pointerEvents: "none",
+                            transition: "transform 220ms ease-out",
+                            display: "flex",
+                            alignItems: "flex-end",
+                            justifyContent: "flex-end",
+                        }}
+                    >
+                        <motion.img
+                            src="./shop-char-fg.webp"
+                            alt="Isolated Botticelli youth in purple cap holding Shop phone beside white horse"
+                            decoding="async"
+                            animate={animateOn ? { scaleY: [1, 1.016, 1], y: [0, -3, 0], rotate: [-0.35, 0.45, -0.35] } : { scaleY: 1, y: 0, rotate: 0 }}
+                            transition={{ duration: 6.0, repeat: Infinity, ease: "easeInOut" }}
+                            style={{
+                                height: "100%",
+                                width: "auto",
+                                display: "block",
+                                transformOrigin: "50% 95%",
+                                filter: "drop-shadow(-10px 16px 26px rgba(14,10,28,0.48))",
+                            }}
+                        />
+                    </div>
+
+                    {/* Layer 4 (IN FRONT OF SUBJECT): Pulsing violet Shop phone-screen glow & pulse rings [FX-SHOP-PHONE-GLOW] */}
+                    <div
+                        data-fx-tag="[FX-SHOP-PHONE-GLOW]"
+                        style={{
+                            position: "absolute",
+                            inset: 0,
+                            zIndex: 3,
+                            pointerEvents: "none",
+                            overflow: "hidden",
+                        }}
+                    >
+                        <motion.div
+                            animate={animateOn ? { opacity: [0.2, 0.48, 0.2], scale: [0.96, 1.08, 0.96] } : { opacity: 0.22 }}
+                            transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
+                            style={{
+                                position: "absolute",
+                                left: isCompact ? "34%" : "43%",
+                                top: isCompact ? "20%" : "21%",
+                                width: 300,
+                                height: 300,
+                                borderRadius: "50%",
+                                background: "radial-gradient(circle, rgba(168,118,255,0.48) 0%, rgba(124,77,255,0.16) 48%, rgba(124,77,255,0) 74%)",
+                                mixBlendMode: "screen",
+                            }}
+                        />
+                        {[0, 1.6].map((del, i) => (
+                            <motion.span
+                                key={i}
+                                animate={animateOn ? { scale: [0.4, 1.65], opacity: [0.55, 0] } : { opacity: 0 }}
+                                transition={{ duration: 3.2, delay: del, repeat: Infinity, ease: "easeOut" }}
+                                style={{
+                                    position: "absolute",
+                                    left: isCompact ? "44%" : "49%",
+                                    top: isCompact ? "28%" : "30%",
+                                    width: 110,
+                                    height: 110,
+                                    borderRadius: "50%",
+                                    border: "1.2px solid rgba(196, 152, 255, 0.72)",
                                 }}
                             />
                         ))}
@@ -330,7 +364,7 @@ export default function ShopAppStage(props: Props) {
 }
 
 ShopAppStage.defaultProps = {
-    cosmosImage: "https://framerusercontent.com/images/wnYjuQ9KXZko0cUG2sSCRkyEY.jpg",
+    cosmosImage: "./shop-sky-clean-bg.webp",
     oilSilkTexture: "https://framerusercontent.com/images/CFvgVHEoCt7pzQdm0soRkMGYDw.jpg",
     chapterTitle: "Shop app",
     leadText: "Meet hundreds of millions of loyal mobile shoppers in an editorial app built for instant discovery.",

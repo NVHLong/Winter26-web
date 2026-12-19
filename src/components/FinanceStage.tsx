@@ -123,9 +123,42 @@ export default function FinanceStage(props: Props) {
                             }}
                         />
                     </div>
-                    {/* [FX-FINANCE-SCREEN-GLOW] Pulsing mint-green Balance screen glow + foreground coins parallax */}
+                    {/* Layer 2 (SUBJECT): Separated 2.5D Renaissance Noblewoman holding mint Balance iPhone [IMG-FINANCE-LADY][FX-FINANCE-LADY-MOTION] */}
                     <div
                         ref={ladyRef}
+                        data-img-tag="[IMG-FINANCE-LADY]"
+                        data-fx-tag="[FX-FINANCE-LADY-MOTION]"
+                        style={{
+                            position: "absolute",
+                            right: isCompact ? "-10%" : "1.5%",
+                            bottom: "-1%",
+                            height: isCompact ? "66%" : "88%",
+                            zIndex: 3,
+                            pointerEvents: "none",
+                            transition: "transform 220ms ease-out",
+                            display: "flex",
+                            alignItems: "flex-end",
+                            justifyContent: "flex-end",
+                        }}
+                    >
+                        <motion.img
+                            src="./finance-lady-fg.webp"
+                            alt="Isolated Renaissance noblewoman holding Shopify Balance iPhone"
+                            decoding="async"
+                            animate={animateOn ? { scaleY: [1, 1.015, 1], y: [0, -3, 0], rotate: [-0.3, 0.35, -0.3] } : { scaleY: 1, y: 0, rotate: 0 }}
+                            transition={{ duration: 6.2, repeat: Infinity, ease: "easeInOut" }}
+                            style={{
+                                height: "100%",
+                                width: "auto",
+                                display: "block",
+                                transformOrigin: "55% 95%",
+                                filter: "drop-shadow(-12px 16px 28px rgba(4,8,14,0.68))",
+                            }}
+                        />
+                    </div>
+
+                    {/* Layer 3 (IN FRONT OF LADY): Mint-green Balance screen glow + orbiting gold sparkles [FX-FINANCE-SCREEN-GLOW] */}
+                    <div
                         data-fx-tag="[FX-FINANCE-SCREEN-GLOW]"
                         style={{
                             position: "absolute",
@@ -133,10 +166,8 @@ export default function FinanceStage(props: Props) {
                             zIndex: 4,
                             pointerEvents: "none",
                             overflow: "hidden",
-                            transition: "transform 200ms ease-out",
                         }}
                     >
-                        {/* Soft pulsing Shopify Balance mint-green glow reflecting from the iPhone screen */}
                         <motion.div
                             animate={animateOn ? { opacity: [0.22, 0.52, 0.22], scale: [0.95, 1.1, 0.95] } : { opacity: 0.24 }}
                             transition={{ duration: 4.8, repeat: Infinity, ease: "easeInOut" }}
@@ -151,7 +182,6 @@ export default function FinanceStage(props: Props) {
                                 mixBlendMode: "screen",
                             }}
                         />
-                        {/* Shimmering gold dust sparkles orbiting with the coins on high-depth parallax */}
                         {[
                             { x: "50%", y: "28%", s: 3, d: 3.4, del: 0.2 },
                             { x: "61%", y: "12%", s: 2.5, d: 4.1, del: 0.8 },
@@ -374,7 +404,7 @@ export default function FinanceStage(props: Props) {
 }
 
 FinanceStage.defaultProps = {
-    financeImage: "https://framerusercontent.com/images/fLh7elcN9FL6yHV9pUjfhcTgh5I.jpg",
+    financeImage: "./finance-night-clean-bg.webp",
     oilSilkTexture: "https://framerusercontent.com/images/CFvgVHEoCt7pzQdm0soRkMGYDw.jpg",
     chapterTitle: "Finance",
     leadText: "Control cash flow, treasury yield, and global tax compliance from one illuminated ledger.",
