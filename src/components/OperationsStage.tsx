@@ -133,9 +133,9 @@ export default function OperationsStage(props: Props) {
                         ref={bgRef}
                         style={{ position: "absolute", inset: "-3%", transition: "transform 220ms ease-out" }}
                     >
-                        {/* 3-Layer Pixel-Locked Armillary Stage:
+                        {/* 3-Layer Geometrically Accurate Armillary Stage:
                             1) Stationary outer meridian ring, back horizon arc, brass pedestal & stone balustrade
-                            2) Gently rotating unbroken inner brass rings & central orb clipped strictly inside r=228
+                            2) 3 cleanly separated, non-overlapping concentric antique-brass gimbal rings + painted central orb
                             3) Stationary front horizon equatorial band passing IN FRONT of the rotating inner rings */}
                         <svg
                             viewBox="0 0 1344 756"
@@ -146,22 +146,77 @@ export default function OperationsStage(props: Props) {
                         >
                             <defs>
                                 <clipPath id="ops-inner-cavity">
-                                    <circle cx="992" cy="354" r="228" />
+                                    <circle cx="992" cy="354" r="226" />
                                 </clipPath>
+                                {/* World-space antique brass lighting (top-left lit, bottom-right shaded — matches painting) */}
+                                <linearGradient id="ops-brass-body" gradientUnits="userSpaceOnUse" x1="780" y1="150" x2="1200" y2="560">
+                                    <stop offset="0%" stopColor="#E6C270" />
+                                    <stop offset="28%" stopColor="#B68A41" />
+                                    <stop offset="65%" stopColor="#775522" />
+                                    <stop offset="100%" stopColor="#463012" />
+                                </linearGradient>
+                                <linearGradient id="ops-brass-hi" gradientUnits="userSpaceOnUse" x1="790" y1="160" x2="1190" y2="550">
+                                    <stop offset="0%" stopColor="#F8DF9C" stopOpacity="0.82" />
+                                    <stop offset="45%" stopColor="#C99D4E" stopOpacity="0.35" />
+                                    <stop offset="100%" stopColor="#5C4018" stopOpacity="0.18" />
+                                </linearGradient>
                             </defs>
+
                             {/* Layer 1: Stationary outer brass shell, pedestal, balustrade & starry sky */}
                             <image href="./ops-frame-only-bg.webp" x="0" y="0" width="1344" height="756" />
-                            {/* Layer 2: Smoothly rotating inner brass rings & central orb */}
+
+                            {/* Layer 2: Clean concentric non-overlapping inner gimbal rings + painted central orb */}
                             <g clipPath="url(#ops-inner-cavity)">
+                                {/* Ring 1 (Outer inner gimbal, r=198 — 24px clean clearance inside stationary outer ring) */}
                                 <motion.g
                                     animate={animateOn ? { rotate: 360 } : undefined}
-                                    transition={{ duration: 54, repeat: Infinity, ease: "linear" }}
+                                    transition={{ duration: 68, repeat: Infinity, ease: "linear" }}
                                     style={{ transformOrigin: "992px 354px" }}
                                 >
-                                    <image href="./ops-inner-core.webp" x="736" y="98" width="512" height="512" />
+                                    <circle cx="992" cy="354" r="198" fill="none" stroke="#241708" strokeWidth="14" strokeOpacity="0.72" />
+                                    <circle cx="992" cy="354" r="198" fill="none" stroke="url(#ops-brass-body)" strokeWidth="11" />
+                                    <circle cx="992" cy="354" r="201" fill="none" stroke="url(#ops-brass-hi)" strokeWidth="1.2" />
+                                    {/* Engraved degree ticks */}
+                                    <circle cx="992" cy="354" r="198" fill="none" stroke="#2A1C0A" strokeWidth="6" strokeDasharray="1.4 12.4" strokeOpacity="0.55" />
+                                    {/* Two opposite brass pivot studs */}
+                                    <circle cx="992" cy="156" r="4.2" fill="#D8B160" stroke="#2B1C09" strokeWidth="1.2" />
+                                    <circle cx="992" cy="552" r="4.2" fill="#8A6429" stroke="#2B1C09" strokeWidth="1.2" />
                                 </motion.g>
+
+                                {/* Ring 2 (Middle elliptical gimbal, rx=162 ry=132 — guaranteed non-overlapping with Ring 1 & Ring 3) */}
+                                <motion.g
+                                    animate={animateOn ? { rotate: -360 } : undefined}
+                                    transition={{ duration: 48, repeat: Infinity, ease: "linear" }}
+                                    style={{ transformOrigin: "992px 354px" }}
+                                >
+                                    <ellipse cx="992" cy="354" rx="162" ry="132" fill="none" stroke="#241708" strokeWidth="12" strokeOpacity="0.7" />
+                                    <ellipse cx="992" cy="354" rx="162" ry="132" fill="none" stroke="url(#ops-brass-body)" strokeWidth="9.5" />
+                                    <ellipse cx="992" cy="354" rx="164" ry="134" fill="none" stroke="url(#ops-brass-hi)" strokeWidth="1" />
+                                    <ellipse cx="992" cy="354" rx="162" ry="132" fill="none" stroke="#2A1C0A" strokeWidth="5" strokeDasharray="1.2 10.5" strokeOpacity="0.52" />
+                                    {/* Delicate hairline celestial meridian wire */}
+                                    <ellipse cx="992" cy="354" rx="146" ry="118" fill="none" stroke="#E8C97E" strokeWidth="0.75" strokeOpacity="0.34" />
+                                </motion.g>
+
+                                {/* Ring 3 (Innermost clockwork ring, r=86 + 4 slender brass spokes holding the central orb) */}
+                                <motion.g
+                                    animate={animateOn ? { rotate: 360 } : undefined}
+                                    transition={{ duration: 34, repeat: Infinity, ease: "linear" }}
+                                    style={{ transformOrigin: "992px 354px" }}
+                                >
+                                    {/* 4 slender radial brass spokes connecting Ring 3 to the central orb */}
+                                    <line x1="992" y1="270" x2="992" y2="438" stroke="url(#ops-brass-body)" strokeWidth="2.4" strokeOpacity="0.88" />
+                                    <line x1="908" y1="354" x2="1076" y2="354" stroke="url(#ops-brass-body)" strokeWidth="2.4" strokeOpacity="0.88" />
+                                    <circle cx="992" cy="354" r="86" fill="none" stroke="#241708" strokeWidth="10" strokeOpacity="0.72" />
+                                    <circle cx="992" cy="354" r="86" fill="none" stroke="url(#ops-brass-body)" strokeWidth="7.8" />
+                                    <circle cx="992" cy="354" r="88" fill="none" stroke="url(#ops-brass-hi)" strokeWidth="0.9" />
+                                    <circle cx="992" cy="354" r="86" fill="none" stroke="#2A1C0A" strokeWidth="4" strokeDasharray="1.2 8.2" strokeOpacity="0.52" />
+                                </motion.g>
+
+                                {/* Real oil-painted central antique brass orb cropped 1:1 from original painting */}
+                                <image href="./ops-center-orb.webp" x="942" y="304" width="100" height="100" />
                             </g>
-                            {/* Layer 3: Stationary front equatorial brass band overlapping the rotating inner core */}
+
+                            {/* Layer 3: Stationary front equatorial brass band overlapping the rotating inner rings */}
                             <image href="./ops-horizon-front.webp" x="0" y="0" width="1344" height="756" />
                         </svg>
                         <div
